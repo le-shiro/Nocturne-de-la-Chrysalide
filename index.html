@@ -298,12 +298,6 @@ p {
     color: #76664f;
 }
 
-.arrow {
-    color: #87663e;
-    font-size: 15px;
-    line-height: 1;
-}
-
 /* TAMPON */
 
 .seal {
@@ -426,6 +420,126 @@ button:disabled {
     letter-spacing: 2px;
     min-width: 45px;
     text-align: center;
+}
+
+/* SOMMAIRE */
+
+.sommaire-page {
+    padding-top: 5px;
+}
+
+.sommaire-page .chapter-title {
+    font-family: 'IM Fell English', serif;
+    font-size: 32px;
+    text-align: center;
+    color: #382342;
+    margin: 8px 0;
+}
+
+.sommaire-page .chapter-subtitle {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+    color: #806344;
+}
+
+.toc-intro {
+    margin: 20px 8px 25px;
+    padding: 12px 16px;
+    border-left: 3px solid #927044;
+    background: rgba(130,98,57,.10);
+    font-style: italic;
+    color: #514638;
+}
+
+.toc-intro p {
+    margin: 0;
+}
+
+.toc-section {
+    margin: 20px 8px 0;
+}
+
+.toc-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 5px;
+    padding-bottom: 8px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid rgba(105,82,49,.55);
+    color: #54365c;
+    font-family: 'IM Fell English', serif;
+    font-size: 18px;
+}
+
+.toc-section-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #806344;
+}
+
+.toc-entry {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 5px;
+    border-bottom: 1px dotted rgba(105,82,49,.3);
+    color: #453b30;
+}
+
+.toc-number {
+    font-size: 12px;
+    color: #927044;
+    min-width: 20px;
+}
+
+.toc-name {
+    flex: 1;
+    font-size: 15px;
+}
+
+.toc-page {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: #806b4c;
+}
+
+.toc-second {
+    margin-top: 25px;
+}
+
+.toc-future {
+    padding: 12px 16px;
+    border: 1px dashed rgba(105,82,49,.5);
+    background: rgba(139,118,80,.045);
+}
+
+.toc-future span {
+    font-family: 'IM Fell English', serif;
+    color: #806b4c;
+    font-size: 16px;
+}
+
+.toc-future p {
+    margin: 5px 0 0;
+    font-style: italic;
+}
+
+.toc-annotation {
+    margin: 25px 12px 0;
+    text-align: center;
+    color: #766044;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.toc-annotation small {
+    display: block;
+    font-size: 12px;
+    opacity: .7;
 }
 
 /* ÉCRANS MOYENS */
@@ -587,109 +701,28 @@ button:disabled {
         font-size: 12px;
     }
 
-    .sommaire-page {
-    padding-top: 5px;
-}
+    /* Ajustements du sommaire sur petits écrans */
 
-.toc-intro {
-    margin: 30px 8px 35px;
-    padding: 14px 18px;
-    border-left: 3px solid #8b7650;
-    background: rgba(139, 118, 80, 0.07);
-    font-style: italic;
-    line-height: 1.65;
-    color: #514638;
-}
+    .toc-intro {
+        margin: 12px 8px 15px;
+        padding: 8px 12px;
+    }
 
-.toc-intro p {
-    margin: 0;
-}
+    .toc-section {
+        margin-top: 12px;
+    }
 
-.toc-section {
-    margin: 25px 8px 0;
-}
+    .toc-entry {
+        padding: 5px;
+    }
 
-.toc-section-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding-bottom: 10px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid rgba(105, 82, 49, 0.55);
-    color: #51402d;
-    font-variant: small-caps;
-    font-size: 19px;
-}
+    .toc-second {
+        margin-top: 15px;
+    }
 
-.toc-section-note {
-    font-size: 12px;
-    font-style: italic;
-    opacity: 0.7;
-}
-
-.toc-entry {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding: 11px 5px;
-    border-bottom: 1px dotted rgba(105, 82, 49, 0.3);
-    color: #453b30;
-}
-
-.toc-number {
-    font-size: 12px;
-    color: #92764d;
-    min-width: 22px;
-}
-
-.toc-name {
-    flex: 1;
-    font-size: 15px;
-}
-
-.toc-page {
-    font-family: serif;
-    font-style: italic;
-    color: #806b4c;
-}
-
-.toc-second {
-    margin-top: 35px;
-}
-
-.toc-future {
-    padding: 15px 18px;
-    border: 1px dashed rgba(105, 82, 49, 0.5);
-    background: rgba(139, 118, 80, 0.045);
-}
-
-.toc-future span {
-    font-variant: small-caps;
-    color: #806b4c;
-    font-size: 16px;
-}
-
-.toc-future p {
-    margin: 8px 0 0;
-    font-size: 14px;
-    line-height: 1.6;
-    font-style: italic;
-}
-
-.toc-annotation {
-    margin: 35px 12px 0;
-    text-align: center;
-    color: #766044;
-    font-style: italic;
-    line-height: 1.7;
-}
-
-.toc-annotation small {
-    display: block;
-    font-size: 12px;
-    opacity: 0.7;
-}
-    
+    .toc-annotation {
+        margin-top: 12px;
+    }
 }
 </style>
 </head>
@@ -721,7 +754,6 @@ const personalSeal = `
 </div>
 `;
 
-
 const pages = [
 
 /* COUVERTURE */
@@ -747,8 +779,11 @@ const pages = [
 `
 <div class="page-content sommaire-page">
 
-    <div class="chapter-title">Sommaire</div>
-    <div class="chapter-subtitle">Registre des recherches et expérimentations</div>
+    <div class="page-header">
+        <div class="chapter">Registre des recherches</div>
+        <h2>Sommaire</h2>
+        <div class="ornament">❧</div>
+    </div>
 
     <div class="toc-intro">
         <p>
@@ -829,10 +864,9 @@ const pages = [
         <small>— Note de recherche</small>
     </div>
 
-    <div class="page-number">II</div>
 </div>
 `,
-    
+
 /* PAGE 3 — BAIE DU MIRAGE : DÉFINITION ET EFFETS */
 `
 <div class="page-header">
@@ -1326,7 +1360,6 @@ ${personalSeal.replace('class="seal"', 'class="seal small"')}
 </div>
 `
 ];
-
 
 let currentPage = 0;
 let changingPage = false;
