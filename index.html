@@ -1,623 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nocturne de la Chrysalide — Premier Carnet</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --purple: #281a31;
-    --purple-light: #503657;
-    --gold: #b5965b;
-    --gold-light: #dfc991;
-    --paper: #eadfc5;
-    --ink: #34283a;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html, body {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    overflow: hidden;
-}
-
-body {
-    background: radial-gradient(ellipse at center, #49334f, #211626 80%);
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-}
-
-.header {
-    text-align: center;
-    flex-shrink: 0;
-    margin-bottom: 12px;
-}
-
-.header h1 {
-    font-family: 'IM Fell English', serif;
-    font-weight: normal;
-    font-size: clamp(18px, 2.5vw, 25px);
-    letter-spacing: 3px;
-    margin: 0;
-}
-
-.header p {
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 10px;
-    opacity: .7;
-    margin: 4px 0 0;
-}
-
-.book {
-    width: min(94vw, 620px, calc((100dvh - 125px) * .75));
-    aspect-ratio: 3 / 4;
-    flex-shrink: 1;
-    min-height: 0;
-}
-
-.page {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    padding: clamp(32px, 5vw, 47px);
-    color: var(--ink);
-    background:
-        radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.25), transparent 50%),
-        radial-gradient(ellipse at 80% 85%, rgba(120,80,40,.12), transparent 55%),
-        repeating-linear-gradient(
-            0deg,
-            rgba(90,60,30,.025) 0px,
-            rgba(90,60,30,.025) 1px,
-            transparent 1px,
-            transparent 4px
-        ),
-        var(--paper);
-    border: 7px solid #392342;
-    outline: 1px solid var(--gold);
-    outline-offset: -12px;
-    box-shadow:
-        0 20px 50px rgba(0,0,0,.55),
-        inset 0 0 40px rgba(91,55,26,.18);
-}
-
-.page::before {
-    content: "";
-    position: absolute;
-    inset: 18px;
-    border: 1px solid rgba(126,91,47,.45);
-    pointer-events: none;
-}
-
-.page.cover-page {
-    background:
-        linear-gradient(135deg, rgba(255,255,255,.07), transparent 35%),
-        radial-gradient(ellipse at 30% 20%, #493052, transparent 65%),
-        linear-gradient(145deg, #392342, #24152d 65%, #1b1022);
-    border: 12px solid #211328;
-    outline: 2px solid var(--gold);
-    outline-offset: -17px;
-    box-shadow:
-        0 25px 55px rgba(0,0,0,.7),
-        inset 5px 0 12px rgba(0,0,0,.35),
-        inset 0 0 35px rgba(0,0,0,.25);
-}
-
-.page.cover-page::before {
-    inset: 23px;
-    border: 1px solid rgba(223,201,145,.65);
-}
-
-/* CONTENU ET TRANSITION */
-
-#pageContent {
-    position: relative;
-    z-index: 1;
-    height: 100%;
-    padding-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity .25s ease, transform .25s ease;
-}
-
-#pageContent.changing {
-    opacity: 0;
-    transform: translateY(8px);
-}
-
-/* TITRES */
-
-.page-header {
-    text-align: center;
-    margin-bottom: 13px;
-    flex-shrink: 0;
-}
-
-.chapter {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    color: #806344;
-}
-
-h2 {
-    font-family: 'IM Fell English', serif;
-    font-weight: normal;
-    font-size: clamp(26px, 3.8vw, 32px);
-    line-height: 1.08;
-    text-align: center;
-    color: #382342;
-    margin: 8px 0;
-}
-
-h3 {
-    font-family: 'IM Fell English', serif;
-    font-size: clamp(18px, 2.4vw, 21px);
-    font-weight: normal;
-    color: #54365c;
-    margin: 0 0 5px;
-}
-
-/* TEXTE */
-
-p {
-    font-size: clamp(13px, 1.8vw, 15px);
-    line-height: 1.34;
-    text-align: justify;
-    margin: 5px 0;
-}
-
-.ornament {
-    text-align: center;
-    color: #96713e;
-    font-size: 19px;
-    letter-spacing: 6px;
-    margin: 5px 0 8px;
-}
-
-.separator {
-    width: 65%;
-    height: 1px;
-    background: #a68a5b;
-    margin: 10px auto;
-}
-
-/* SECTIONS */
-
-.section {
-    margin: 9px 0;
-}
-
-.section-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 5px;
-}
-
-.section-label span {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: #927044;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.section-label::after {
-    content: "";
-    height: 1px;
-    background: rgba(146,112,68,.5);
-    flex: 1;
-}
-
-.info-box {
-    border: 1px solid rgba(110,78,43,.5);
-    padding: 10px 13px;
-    margin: 8px 0;
-    background: rgba(255,255,255,.16);
-}
-
-.info-box p {
-    margin: 0;
-}
-
-.component {
-    border: 1px solid rgba(110,78,43,.45);
-    padding: 11px 13px;
-    margin: 9px 0;
-    background: rgba(255,255,255,.12);
-}
-
-.component-number {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: #927044;
-    margin-bottom: 4px;
-}
-
-.component p {
-    margin: 4px 0;
-}
-
-.note {
-    margin: 10px 0;
-    padding: 9px 12px;
-    border-left: 3px solid #927044;
-    background: rgba(130,98,57,.10);
-    font-style: italic;
-    font-size: clamp(12px, 1.65vw, 14px);
-    line-height: 1.35;
-}
-
-/* SCHÉMA */
-
-.diagram {
-    margin: 8px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
-
-.diagram-box {
-    width: 88%;
-    padding: 7px 9px;
-    border: 1px solid #947449;
-    text-align: center;
-    background: rgba(255,255,255,.16);
-}
-
-.diagram-box strong {
-    display: block;
-    font-family: 'IM Fell English', serif;
-    font-size: 17px;
-    font-weight: normal;
-    color: #54365c;
-}
-
-.diagram-box small {
-    display: block;
-    font-size: 11px;
-    margin-top: 2px;
-    color: #76664f;
-}
-
-.arrow {
-    color: #87663e;
-    font-size: 15px;
-    line-height: 1;
-}
-
-/* TAMPON */
-
-.seal {
-    width: 125px;
-    height: 125px;
-    margin: 12px auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.seal img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.seal.small {
-    width: 60px;
-    height: 60px;
-    margin: 7px auto;
-}
-
-/* COUVERTURE */
-
-.cover {
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding-bottom: 0 !important;
-}
-
-.cover .book-number {
-    font-size: 12px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--gold-light);
-}
-
-.cover h2 {
-    font-size: clamp(36px, 6vw, 50px);
-    line-height: 1.15;
-    margin: 18px 0;
-    color: #ead5a0;
-    text-shadow: 0 2px 5px rgba(0,0,0,.5);
-}
-
-.cover .subtitle {
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: clamp(18px, 2.7vw, 21px);
-    color: var(--gold-light);
-}
-
-.cover .separator {
-    background: #b5965b;
-    margin: 12px auto;
-}
-
-.cover .seal {
-    width: clamp(110px, 20vw, 155px);
-    height: clamp(110px, 20vw, 155px);
-    margin: 25px auto 20px;
-}
-
-.cover .edition {
-    font-size: 11px;
-    letter-spacing: 2.5px;
-    color: var(--gold-light);
-    text-transform: uppercase;
-}
-
-/* NUMÉRO DE PAGE */
-
-.page-number {
-    position: absolute;
-    bottom: 20px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: #806344;
-    z-index: 2;
-}
-
-/* NAVIGATION */
-
-.navigation {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    flex-shrink: 0;
-    margin-top: 12px;
-}
-
-button {
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    background: rgba(25,14,32,.7);
-    padding: 8px 15px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-button:hover:not(:disabled) {
-    background: var(--purple-light);
-}
-
-button:disabled {
-    opacity: .3;
-    cursor: default;
-}
-
-#counter {
-    font-size: 12px;
-    letter-spacing: 2px;
-    min-width: 45px;
-    text-align: center;
-}
-
-/* ÉCRANS MOYENS */
-
-@media (max-height: 750px) {
-    .page {
-        padding: 30px 35px;
-    }
-
-    p {
-        font-size: 13px;
-        line-height: 1.28;
-    }
-
-    .section {
-        margin: 7px 0;
-    }
-
-    .component {
-        padding: 9px 11px;
-        margin: 7px 0;
-    }
-
-    .note {
-        margin: 8px 0;
-        padding: 8px 10px;
-    }
-
-    .diagram-box {
-        padding: 6px 8px;
-    }
-
-    .page-header {
-        margin-bottom: 9px;
-    }
-}
-
-/* ÉCRANS BAS */
-
-@media (max-height: 620px) {
-    body {
-        padding: 5px;
-    }
-
-    .header {
-        margin-bottom: 5px;
-    }
-
-    .header h1 {
-        font-size: 17px;
-    }
-
-    .header p {
-        font-size: 9px;
-    }
-
-    .navigation {
-        margin-top: 5px;
-    }
-
-    .book {
-        width: min(94vw, 620px, calc((100dvh - 95px) * .75));
-    }
-
-    .page {
-        padding: 23px 27px;
-    }
-
-    p {
-        font-size: 11.5px;
-        line-height: 1.2;
-        margin: 3px 0;
-    }
-
-    h2 {
-        font-size: 23px;
-        margin: 5px 0;
-    }
-
-    h3 {
-        font-size: 17px;
-    }
-
-    .page-header {
-        margin-bottom: 4px;
-    }
-
-    .chapter {
-        font-size: 9px;
-    }
-
-    .ornament {
-        font-size: 15px;
-        margin: 2px 0 4px;
-    }
-
-    .section {
-        margin: 4px 0;
-    }
-
-    .section-label {
-        margin-bottom: 2px;
-    }
-
-    .section-label span {
-        font-size: 9px;
-    }
-
-    .component {
-        padding: 6px 8px;
-        margin: 4px 0;
-    }
-
-    .component-number {
-        font-size: 8px;
-    }
-
-    .info-box {
-        padding: 6px 8px;
-        margin: 4px 0;
-    }
-
-    .note {
-        font-size: 10.5px;
-        line-height: 1.2;
-        margin: 5px 0;
-        padding: 5px 8px;
-    }
-
-    .diagram {
-        margin: 3px 0;
-        gap: 1px;
-    }
-
-    .diagram-box {
-        padding: 3px 5px;
-    }
-
-    .diagram-box strong {
-        font-size: 14px;
-    }
-
-    .diagram-box small {
-        font-size: 9px;
-    }
-
-    .seal.small {
-        width: 40px;
-        height: 40px;
-        margin: 3px auto;
-    }
-
-    .page-number {
-        bottom: 13px;
-    }
-
-    button {
-        padding: 5px 10px;
-        font-size: 12px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="header">
-    <h1>Archives de Recherches d'Eiji Nokuzo</h1>
-</div>
-
-<div class="book">
-    <div class="page" id="page">
-        <div id="pageContent"></div>
-        <div class="page-number" id="pageNumber"></div>
-    </div>
-</div>
-
-<div class="navigation">
-    <button id="previous" onclick="changePage(-1)">← Précédent</button>
-    <span id="counter">1 / 8</span>
-    <button id="next" onclick="changePage(1)">Suivant →</button>
-</div>
-
-<script>
-
-const personalSeal = `
-<div class="seal">
-    <img src="./tampon-eiji.png" alt="Tampon personnel">
-</div>
-`;
-
 const pages = [
 
 /* COUVERTURE */
@@ -639,183 +20,393 @@ const pages = [
 </div>
 `,
 
-/* PAGE 1 — ORIGINE ET OBJECTIF */
+/* PAGE 2 — BAIE DU MIRAGE : DÉFINITION ET EFFETS */
 `
 <div class="page-header">
     <div class="chapter">Première étude</div>
-    <h2>Origine des recherches</h2>
+    <h2>La Baie du Mirage</h2>
     <div class="ornament">❧</div>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>01 — Le besoin initial</span></div>
+    <div class="section-label"><span>01 — Présentation du végétal</span></div>
 
     <p>
-    L'idée de ces recherches est née d'un constat simple :
-    dans un affrontement, la vision permet à un adversaire
-    de suivre les déplacements, d'anticiper les gestes
-    et de réagir aux mouvements de son opposant.
-    Troubler cette perception pourrait donc offrir
-    un avantage défensif important.
+    La Baie du Mirage est un végétal dont les fruits
+    présentent des propriétés particulières sur la
+    perception visuelle. Son intérêt dans ces recherches
+    repose sur sa capacité à troubler les informations
+    transmises par la vue, sans pour autant supprimer
+    complètement la perception de l'environnement.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>02 — L'effet recherché</span></div>
+    <div class="section-label"><span>02 — Propriété principale</span></div>
 
     <p>
-    Il ne s'agit pas de produire une fumée ordinaire,
-    uniquement destinée à masquer ce qui se trouve derrière.
-    Le but est de perturber directement la perception
-    des individus exposés, en provoquant des rémanences
-    visuelles susceptibles de fausser leur appréciation
-    des mouvements et des distances.
+    L'exposition à ses principes actifs provoque
+    l'apparition de rémanences visuelles. Certaines
+    images semblent persister brièvement, tandis que
+    les mouvements observés peuvent paraître décalés
+    ou se prolonger au-delà de leur déplacement réel.
+    </p>
+
+    <p>
+    Ces perturbations rendent le suivi d'une cible
+    moins fiable et compliquent l'appréciation
+    de ses déplacements.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>03 — La difficulté principale</span></div>
+    <div class="section-label"><span>03 — Intérêt pour les recherches</span></div>
 
     <p>
-    Un tel effet perdrait rapidement son intérêt si le gaz
-    se dispersait dès sa libération. Il faut donc parvenir
-    à conserver une concentration suffisante dans une zone
-    donnée, tout en maintenant les propriétés responsables
-    de la perturbation visuelle.
+    Cette propriété présente un intérêt défensif évident.
+    Un adversaire dont la perception visuelle est altérée
+    éprouve davantage de difficultés à suivre les gestes,
+    anticiper les déplacements et évaluer correctement
+    les distances.
+    </p>
+</div>
+
+<div class="info-box">
+    <h3>Effet recherché</h3>
+    <p>
+    Obtenir une perturbation visuelle suffisamment
+    prononcée pour gêner les réactions d'un individu,
+    sans dépendre d'un simple écran de fumée.
     </p>
 </div>
 
 <div class="note">
-L'objectif est de concevoir un composé capable de gêner
-la perception visuelle sans dépendre d'un simple écran
-de fumée, et dont la diffusion puisse être maîtrisée.
+La Baie du Mirage constitue le composant actif
+de la Néphéliade. C'est d'elle que provient
+la propriété perturbatrice du futur composé.
 </div>
 `,
 
-/* PAGE 2 — COMPOSANTS */
+/* PAGE 3 — PRÉPARATION DE LA BAIE */
 `
 <div class="page-header">
     <div class="chapter">Deuxième étude</div>
-    <h2>Choix des composants</h2>
+    <h2>Préparation de la Baie</h2>
+    <div class="ornament">❧</div>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>01 — Sélection des fruits</span></div>
+
+    <p>
+    La préparation débute par la sélection des baies.
+    Les fruits doivent être suffisamment mûrs et ne
+    présenter aucune trace de dégradation susceptible
+    de compromettre leur utilisation.
+    </p>
+
+    <p>
+    Une attention particulière est portée à leur état
+    général, leur consistance et leur conservation
+    avant toute manipulation.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>02 — Extraction</span></div>
+
+    <p>
+    Les fruits sont ensuite écrasés afin d'en libérer
+    leur contenu. La matière obtenue est recueillie
+    dans un récipient adapté, puis séparée des éléments
+    solides les plus grossiers.
+    </p>
+
+    <p>
+    Cette première séparation permet d'obtenir
+    une préparation plus homogène, destinée
+    aux étapes suivantes.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>03 — Filtration et conservation</span></div>
+
+    <p>
+    La préparation est passée à travers un dispositif
+    filtrant afin de retenir les résidus végétaux.
+    Le liquide obtenu est ensuite placé dans un
+    contenant fermé, à l'abri des contaminations
+    et des altérations extérieures.
+    </p>
+</div>
+
+<div class="info-box">
+    <h3>Résultat attendu</h3>
+    <p>
+    Obtenir un extrait végétal suffisamment homogène
+    pour être employé comme base active lors de
+    l'élaboration du composé.
+    </p>
+</div>
+
+<div class="note">
+La préparation doit préserver les propriétés
+recherchées de la Baie du Mirage. Toute altération
+de l'extrait pourrait modifier l'effet obtenu
+lors de son incorporation.
+</div>
+`,
+
+/* PAGE 4 — INSTRUMENTS DE RECHERCHE */
+`
+<div class="page-header">
+    <div class="chapter">Troisième étude</div>
+    <h2>Instruments de recherche</h2>
     <div class="ornament">❧</div>
 </div>
 
 <p>
-La recherche des éléments nécessaires à la composition
-a conduit à retenir deux végétaux. Leur intérêt ne repose
-pas sur les mêmes propriétés : chacun doit répondre
-à une difficulté précise rencontrée lors de la conception.
+La préparation des deux végétaux nécessite un matériel
+permettant de séparer leurs différentes substances,
+de recueillir les extraits et de les conserver
+dans de bonnes conditions.
 </p>
 
 <div class="component">
-    <div class="component-number">Composant principal — I</div>
-    <h3>Baie du Mirage</h3>
+    <div class="component-number">Préparation mécanique</div>
+    <h3>Mortier et pilon</h3>
 
     <p>
-    La Baie du Mirage a été retenue pour ses propriétés
-    particulières sur la perception visuelle. Elle constitue
-    la source de l'effet recherché : les individus exposés
-    au composé peuvent percevoir des rémanences, comme si
-    certaines images ou certains mouvements persistaient
-    brièvement dans leur champ de vision.
-    </p>
-
-    <div class="separator"></div>
-
-    <p>
-    <strong>Rôle dans le mélange :</strong> apporter
-    les propriétés responsables de la perturbation visuelle.
+    Utilisés pour broyer les fruits de la Baie du Mirage
+    et fragmenter les parties végétales du Linum.
+    Ils permettent de libérer leur contenu sans
+    nécessiter de mécanisme complexe.
     </p>
 </div>
 
 <div class="component">
-    <div class="component-number">Composant secondaire — II</div>
-    <h3>Linum des Brumes</h3>
+    <div class="component-number">Extraction et séparation</div>
+    <h3>Presse et filtres fins</h3>
 
     <p>
-    Le Linum des Brumes a été choisi pour le mucilage
-    qu'il produit. Cette substance présente un intérêt
-    pour la cohésion du mélange : une fois adaptée
-    à la préparation, elle contribue à ralentir
-    la dispersion du composé dans l'air ambiant.
+    La presse permet de faciliter la récupération
+    des matières extraites. Les filtres, constitués
+    de toile fine ou de fibres tissées, servent
+    à séparer les résidus solides des préparations.
     </p>
+</div>
 
-    <div class="separator"></div>
+<div class="component">
+    <div class="component-number">Manipulation et conservation</div>
+    <h3>Verrerie et récipients</h3>
 
     <p>
-    <strong>Rôle dans le mélange :</strong> améliorer
-    la cohésion du composé et limiter sa dispersion rapide.
+    Fioles, éprouvettes, pipettes et récipients fermés
+    permettent de recueillir, transférer, comparer
+    et conserver les différents extraits.
+    Leur transparence facilite également
+    l'observation des préparations.
+    </p>
+</div>
+
+<div class="component">
+    <div class="component-number">Observation</div>
+    <h3>Matériel de mesure</h3>
+
+    <p>
+    Une balance, des graduations et des instruments
+    de notation permettent de suivre les quantités
+    employées et de comparer les résultats obtenus
+    lors des différentes expérimentations.
     </p>
 </div>
 
 <div class="note">
-Ces deux végétaux ont été retenus pour leur complémentarité.
-La Baie du Mirage fournit l'effet recherché ; le Linum
-des Brumes aide à le maintenir après la diffusion.
+Ce matériel constitue l'équipement de base du laboratoire.
+Certains instruments pourront être adaptés ou remplacés
+au fil des recherches, selon les difficultés rencontrées.
 </div>
 `,
 
-/* PAGE 3 — ÉLABORATION */
+/* PAGE 5 — LINUM : DÉFINITION ET EFFETS */
 `
 <div class="page-header">
-    <div class="chapter">Troisième étude</div>
-    <h2>Élaboration du composé</h2>
+    <div class="chapter">Quatrième étude</div>
+    <h2>Le Linum des Brumes</h2>
     <div class="ornament">❧</div>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>01 — Préparation de la base</span></div>
+    <div class="section-label"><span>01 — Présentation du végétal</span></div>
 
     <p>
-    La composition prend pour point de départ les propriétés
-    extraites de la Baie du Mirage. Celles-ci constituent
-    la base active du mélange et doivent être conservées
-    lors de sa transformation en composé gazeux.
+    Le Linum des Brumes est un végétal retenu pour
+    les propriétés particulières de sa substance
+    mucilagineuse. Au contact de l'eau, celle-ci
+    forme une matière visqueuse dont la consistance
+    présente un intérêt pour la préparation
+    d'un composé destiné à être diffusé dans l'air.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>02 — Ajout du second composant</span></div>
+    <div class="section-label"><span>02 — Le mucilage</span></div>
 
     <p>
-    Le mucilage du Linum des Brumes est ensuite associé
-    à cette préparation. Son rôle n'est pas de modifier
-    la nature de l'effet produit par la baie, mais
-    d'intervenir sur le comportement du mélange
-    une fois celui-ci libéré dans l'air.
+    Le mucilage est une substance végétale capable
+    de retenir l'humidité et de former une matière
+    plus ou moins épaisse. Sa texture permet
+    d'apporter de la cohésion aux éléments
+    auxquels elle est associée.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>03 — Résultat de l'association</span></div>
+    <div class="section-label"><span>03 — Fonction dans la Néphéliade</span></div>
 
     <p>
-    L'association des deux éléments donne naissance
-    à un composé dont les propriétés sont complémentaires.
-    La Baie du Mirage reste à l'origine de la perturbation
-    visuelle, tandis que le Linum des Brumes contribue
-    à ralentir la dispersion de la substance.
+    Dans le cadre de ces recherches, le mucilage
+    du Linum est employé pour modifier le comportement
+    de la brume après sa libération. Il contribue
+    à maintenir une certaine cohésion entre ses
+    différentes parties et ralentit sa dispersion
+    dans l'environnement.
+    </p>
+</div>
+
+<div class="info-box">
+    <h3>Rôle recherché</h3>
+    <p>
+    Le Linum ne produit pas l'effet perturbateur
+    et ne constitue pas la base active du composé.
+    Son rôle est uniquement de favoriser la tenue
+    de la brume après sa diffusion.
+    </p>
+</div>
+
+<div class="note">
+Le mucilage ne suffit cependant pas à garantir
+une stabilité parfaite. Il améliore la cohésion
+du composé, sans empêcher sa dispersion
+ni résoudre toutes ses imperfections.
+</div>
+`,
+
+/* PAGE 6 — PRÉPARATION DU LINUM */
+`
+<div class="page-header">
+    <div class="chapter">Cinquième étude</div>
+    <h2>Préparation du Linum</h2>
+    <div class="ornament">❧</div>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>01 — Sélection végétale</span></div>
+
+    <p>
+    La préparation commence par la sélection des parties
+    du Linum présentant la meilleure teneur en mucilage.
+    Les végétaux sont examinés, débarrassés de leurs
+    impuretés et préparés avant extraction.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>02 — Libération du mucilage</span></div>
+
+    <p>
+    Les parties végétales sélectionnées sont fragmentées,
+    puis mises en contact avec une quantité d'eau
+    adaptée à l'extraction. Le temps de repos permet
+    au mucilage de se libérer progressivement
+    et de se mélanger au liquide.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>03 — Récupération</span></div>
+
+    <p>
+    Une fois la préparation suffisamment visqueuse,
+    elle est passée à travers un filtre fin afin
+    de retirer les fragments végétaux. Le mucilage
+    récupéré est ensuite séparé des éventuelles
+    impuretés restantes.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>04 — Conservation</span></div>
+
+    <p>
+    La substance obtenue est conservée dans un récipient
+    fermé afin d'éviter son dessèchement et toute
+    contamination. Sa consistance doit être observée
+    régulièrement, puisqu'elle conditionne son
+    incorporation au composé final.
+    </p>
+</div>
+
+<div class="info-box">
+    <h3>Résultat attendu</h3>
+    <p>
+    Obtenir un mucilage homogène, suffisamment
+    consistant pour être incorporé à la préparation
+    sans former de dépôts ou d'agglomérats importants.
+    </p>
+</div>
+
+<div class="note">
+La qualité de cette extraction influence directement
+la cohésion que le Linum pourra apporter à la Néphéliade.
+</div>
+`,
+
+/* PAGE 7 — ASSOCIATION DES COMPOSANTS */
+`
+<div class="page-header">
+    <div class="chapter">Sixième étude</div>
+    <h2>Association des composants</h2>
+    <div class="ornament">❧</div>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>01 — Principe de combinaison</span></div>
+
+    <p>
+    Les deux préparations obtenues sont destinées
+    à être réunies afin de former un composé gazeux.
+    L'extrait de la Baie du Mirage constitue la base
+    active, tandis que le mucilage du Linum vient
+    compléter le mélange en lui apportant de la cohésion.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>02 — Incorporation</span></div>
+
+    <p>
+    Le mucilage est progressivement associé à la base
+    active préparée à partir de la Baie du Mirage.
+    L'incorporation doit permettre une répartition
+    aussi homogène que possible des deux éléments.
+    Le mélange obtenu est ensuite préparé pour
+    sa transformation et sa diffusion sous forme gazeuse.
     </p>
 </div>
 
 <div class="diagram">
     <div class="diagram-box">
         <strong>Baie du Mirage</strong>
-        <small>Source de l'effet perturbateur</small>
-    </div>
-
-    <div class="arrow">↓</div>
-
-    <div class="diagram-box">
-        <strong>Base active</strong>
-        <small>Support des propriétés visuelles</small>
+        <small>Extrait actif — perturbation visuelle</small>
     </div>
 
     <div class="arrow">+</div>
 
     <div class="diagram-box">
         <strong>Linum des Brumes</strong>
-        <small>Apport du mucilage et de la cohésion</small>
+        <small>Mucilage — cohésion de la brume</small>
     </div>
 
     <div class="arrow">↓</div>
@@ -826,206 +417,27 @@ des Brumes aide à le maintenir après la diffusion.
     </div>
 </div>
 
-<div class="note">
-Le mélange ne repose donc pas sur deux substances
-ayant le même effet, mais sur l'association d'une
-propriété perturbatrice et d'une propriété stabilisatrice.
-</div>
-`,
-
-/* PAGE 4 — PROPRIÉTÉS ET OBSERVATIONS */
-`
-<div class="page-header">
-    <div class="chapter">Quatrième étude</div>
-    <h2>Propriétés et observations</h2>
-    <div class="ornament">❧</div>
-</div>
-
 <div class="section">
-    <div class="section-label"><span>01 — Perturbation visuelle</span></div>
+    <div class="section-label"><span>03 — Premières observations</span></div>
 
     <p>
-    La propriété principale de la Néphéliade provient
-    de la Baie du Mirage. Une personne exposée au gaz
-    peut percevoir des rémanences visuelles : certains
-    mouvements semblent se prolonger, tandis que
-    la perception de ce qui se déroule autour d'elle
-    devient moins fiable.
-    </p>
-</div>
-
-<div class="section">
-    <div class="section-label"><span>02 — Cohésion du composé</span></div>
-
-    <p>
-    Le mucilage du Linum des Brumes permet au mélange
-    de conserver une meilleure cohésion après sa libération.
-    Il ralentit sa dispersion et favorise le maintien
-    d'une zone de diffusion plus homogène.
-    Cette propriété reste toutefois limitée : le gaz
-    finit par se disperser dans l'environnement.
-    </p>
-</div>
-
-<div class="section">
-    <div class="section-label"><span>03 — Limites constatées</span></div>
-
-    <div class="info-box">
-        <p>
-        La Néphéliade ne rend pas les individus aveugles
-        et ne constitue pas une barrière physique.
-        Elle perturbe leur perception, sans empêcher
-        totalement de distinguer leur environnement.
-        </p>
-    </div>
-</div>
-
-<div class="section">
-    <div class="section-label"><span>04 — Intérêt défensif</span></div>
-
-    <p>
-    Son utilisation doit avant tout permettre de gêner
-    le suivi des déplacements et de rendre les réactions
-    adverses moins précises. Elle peut ainsi offrir
-    une occasion de se repositionner, de se protéger
-    ou de couvrir le mouvement d'un allié.
+    Le composé obtenu présente bien les propriétés
+    recherchées de la Baie du Mirage. L'ajout du
+    mucilage améliore également sa tenue après
+    libération, mais les premières observations
+    révèlent une stabilité encore insuffisante.
     </p>
 </div>
 
 <div class="note">
-L'effet recherché n'est pas de supprimer la vision,
-mais de rendre les informations visuelles moins fiables
-pour celui qui se trouve dans la zone de diffusion.
+La Néphéliade conserve ses propriétés perturbatrices,
+mais sa structure ne tient pas correctement dans le temps.
+Le mucilage ralentit sa dispersion sans parvenir
+à assurer, à lui seul, une tenue durable.
 </div>
 `,
 
-/* PAGE 5 — CONSERVATION ET STABILITÉ */
-`
-<div class="page-header">
-    <div class="chapter">Cinquième étude</div>
-    <h2>Conservation et stabilité</h2>
-    <div class="ornament">❧</div>
-</div>
-
-<div class="section">
-    <div class="section-label"><span>01 — Nécessité du stockage</span></div>
-
-    <p>
-    Une fois préparée, la Néphéliade doit pouvoir être
-    conservée avant son utilisation. Une libération
-    prématurée du composé entraînerait la perte d'une
-    partie des réserves et rendrait son emploi difficile
-    à maîtriser.
-    </p>
-</div>
-
-<div class="section">
-    <div class="section-label"><span>02 — Préserver les propriétés</span></div>
-
-    <p>
-    La conservation doit permettre de maintenir
-    le composé dans un espace fermé, à l'abri
-    d'une diffusion involontaire. Il faut également
-    éviter que le mélange perde sa cohésion ou que
-    ses propriétés ne deviennent irrégulières
-    avant sa libération.
-    </p>
-</div>
-
-<div class="section">
-    <div class="section-label"><span>03 — Une réserve contrôlée</span></div>
-
-    <p>
-    Le stockage doit enfin permettre de disposer
-    d'une quantité de gaz utilisable au moment voulu.
-    La réserve ne peut cependant pas être considérée
-    comme inépuisable : chaque utilisation entraîne
-    une diminution de la quantité disponible.
-    </p>
-</div>
-
-<div class="info-box">
-    <h3>Points à préserver</h3>
-    <p>
-    • Empêcher toute diffusion involontaire.<br>
-    • Maintenir la cohésion du composé.<br>
-    • Préserver ses propriétés perturbatrices.<br>
-    • Conserver une réserve disponible pour l'utilisation.
-    </p>
-</div>
-
-<div class="note">
-La conservation constitue une étape indispensable :
-un composé efficace lors de sa préparation perdrait
-tout intérêt s'il ne pouvait être conservé jusqu'à
-son utilisation.
-</div>
-`,
-
-/* PAGE 6 — POUMON ARTIFICIEL */
-`
-<div class="page-header">
-    <div class="chapter">Sixième étude</div>
-    <h2>Le poumon artificiel</h2>
-    <div class="ornament">❧</div>
-</div>
-
-<div class="section">
-    <div class="section-label"><span>01 — Destination du composé</span></div>
-
-    <p>
-    La Néphéliade a été pensée pour être utilisée au moyen
-    d'un dispositif interne : le poumon artificiel.
-    Celui-ci doit permettre de conserver une réserve
-    de gaz et de la libérer lorsque son porteur
-    souhaite employer le Voile.
-    </p>
-</div>
-
-<div class="section">
-    <div class="section-label"><span>02 — Principe de fonctionnement</span></div>
-
-    <p>
-    Le dispositif repose sur plusieurs compartiments
-    ayant chacun une fonction précise. Une partie
-    est destinée à contenir la réserve de Néphéliade,
-    tandis qu'un espace distinct accueille un organisme
-    fongique chargé de participer à son renouvellement.
-    </p>
-</div>
-
-<div class="section">
-    <div class="section-label"><span>03 — Le rôle du champignon</span></div>
-
-    <p>
-    Le champignon vit dans un compartiment isolé
-    et se nourrit d'une réserve nutritive prévue
-    à cet effet. Son activité lui permet de reproduire
-    progressivement le composé lorsque les réserves
-    diminuent, contribuant ainsi à leur renouvellement.
-    </p>
-</div>
-
-<div class="info-box">
-    <h3>Une production limitée</h3>
-    <p>
-    Ce renouvellement n'est ni immédiat ni illimité.
-    Il dépend de l'état du champignon et de la quantité
-    de nutriments dont il dispose. Le dispositif
-    doit donc conserver une réserve initiale
-    et ne peut pas fonctionner indéfiniment sans entretien.
-    </p>
-</div>
-
-<div class="note">
-Le poumon artificiel ne se contente pas de stocker
-la Néphéliade : il doit également permettre d'en
-entretenir progressivement les réserves. Sa conception
-fera l'objet d'un carnet distinct.
-</div>
-`,
-
-/* PAGE 7 — BILAN */
+/* PAGE 8 — BILAN DES RECHERCHES */
 `
 <div class="page-header">
     <div class="chapter">Septième étude</div>
@@ -1034,39 +446,50 @@ fera l'objet d'un carnet distinct.
 </div>
 
 <div class="section">
-    <div class="section-label"><span>01 — Résultat obtenu</span></div>
+    <div class="section-label"><span>01 — Résultats obtenus</span></div>
 
     <p>
-    Les recherches ont permis d'établir la composition
-    d'un gaz reposant sur deux propriétés complémentaires.
-    La Baie du Mirage apporte l'effet perturbateur
-    recherché, tandis que le Linum des Brumes contribue
-    à ralentir la dispersion du mélange.
+    Les recherches ont permis d'identifier deux
+    composants végétaux complémentaires et de définir
+    leur fonction respective dans la composition
+    de la Néphéliade.
+    </p>
+
+    <p>
+    La Baie du Mirage apporte les propriétés responsables
+    des rémanences visuelles, tandis que le Linum
+    des Brumes fournit un mucilage permettant
+    d'améliorer la cohésion de la brume.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>02 — Utilité du composé</span></div>
+    <div class="section-label"><span>02 — Limites constatées</span></div>
 
     <p>
-    La Néphéliade est destinée à soutenir une approche
-    défensive du combat. En troublant la perception
-    visuelle des individus présents dans sa zone
-    de diffusion, elle peut rendre leurs réactions
-    moins précises et offrir à son utilisateur
-    une occasion de se protéger ou de se repositionner.
+    Malgré l'obtention du composé, sa stabilité
+    demeure imparfaite. La cohésion apportée par
+    le Linum ne suffit pas à maintenir durablement
+    la structure de la Néphéliade après sa diffusion.
+    </p>
+
+    <p>
+    Cette faiblesse devra faire l'objet de recherches
+    supplémentaires. Il serait prématuré de considérer
+    le composé comme parfaitement maîtrisé à ce stade.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>03 — Limites à prendre en compte</span></div>
+    <div class="section-label"><span>03 — Perspectives d'amélioration</span></div>
 
     <p>
-    Le composé reste soumis à sa propre dispersion
-    et à la quantité disponible dans le dispositif.
-    Son efficacité dépend donc autant de ses propriétés
-    que de sa conservation et de la manière dont
-    il est libéré.
+    La maîtrise de l'Arcane de l'Éveil constituera
+    une étape importante dans l'amélioration de
+    la Néphéliade. Les recherches qui suivront
+    devront permettre de mieux contrôler sa tenue
+    et de corriger les défauts constatés lors
+    des premières expérimentations.
     </p>
 </div>
 
@@ -1074,87 +497,19 @@ fera l'objet d'un carnet distinct.
     <div class="section-label"><span>04 — Suite du projet</span></div>
 
     <p>
-    La composition du gaz étant définie, les recherches
-    peuvent désormais se poursuivre sur le dispositif
-    destiné à le conserver et à le diffuser.
-    Le prochain carnet sera consacré à la conception
-    du poumon artificiel, à ses différents compartiments
-    et au fonctionnement de l'organisme fongique
-    chargé du renouvellement des réserves.
+    La composition initiale étant établie, les travaux
+    pourront désormais se poursuivre sur les moyens
+    de conserver et de diffuser le composé.
+    Cette nouvelle étape fera l'objet de la seconde
+    partie du carnet, consacrée à la conception
+    du poumon artificiel.
     </p>
 </div>
 
 ${personalSeal.replace('class="seal"', 'class="seal small"')}
 
 <div style="text-align:center; font-size:10px; letter-spacing:2px; color:#806344;">
-    FIN DU PREMIER CARNET
+    FIN DE LA PREMIÈRE PARTIE
 </div>
 `
 ];
-
-let currentPage = 0;
-let changingPage = false;
-
-function renderPage() {
-    const page = document.getElementById("page");
-
-    page.classList.toggle("cover-page", currentPage === 0);
-
-    document.getElementById("pageContent").innerHTML =
-        pages[currentPage];
-
-    document.getElementById("pageNumber").textContent =
-        currentPage === 0 ? "" : "— " + currentPage + " —";
-
-    document.getElementById("counter").textContent =
-        (currentPage + 1) + " / " + pages.length;
-
-    document.getElementById("previous").disabled =
-        currentPage === 0;
-
-    document.getElementById("next").disabled =
-        currentPage === pages.length - 1;
-}
-
-function changePage(direction) {
-    if (changingPage) return;
-
-    const nextPage = Math.max(
-        0,
-        Math.min(currentPage + direction, pages.length - 1)
-    );
-
-    if (nextPage === currentPage) return;
-
-    changingPage = true;
-
-    const pageContent = document.getElementById("pageContent");
-    pageContent.classList.add("changing");
-
-    setTimeout(() => {
-        currentPage = nextPage;
-        renderPage();
-
-        const newContent = document.getElementById("pageContent");
-        newContent.classList.add("changing");
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                newContent.classList.remove("changing");
-                changingPage = false;
-            });
-        });
-    }, 250);
-}
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "ArrowRight") changePage(1);
-    if (event.key === "ArrowLeft") changePage(-1);
-});
-
-renderPage();
-
-</script>
-
-</body>
-</html>
