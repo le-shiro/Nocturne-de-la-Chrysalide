@@ -96,6 +96,19 @@ body {
     transition: background .3s ease;
 }
 
+/* TRANSITION ENTRE LES PAGES */
+
+.page-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.page-content.changing {
+    opacity: 0;
+    transform: translateY(8px);
+}
+    
 .page::before {
     content: "";
     position: absolute;
@@ -748,14 +761,23 @@ function renderPage() {
 }
 
 function changePage(direction) {
-    currentPage += direction;
+    const pageContent = document.getElementById("pageContent");
 
-    currentPage = Math.max(
+    const nextPage = Math.max(
         0,
-        Math.min(currentPage, pages.length - 1)
+        Math.min(currentPage + direction, pages.length - 1)
     );
 
-    renderPage();
+    if (nextPage === currentPage) return;
+
+    pageContent.classList.add("changing");
+
+    setTimeout(() => {
+        currentPage = nextPage;
+        renderPage();
+
+        pageContent.classList.remove("changing");
+    }, 250);
 }
 
 document.addEventListener("keydown", function(event) {
