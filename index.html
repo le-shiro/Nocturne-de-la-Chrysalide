@@ -607,7 +607,7 @@ button:disabled {
 
 <div class="navigation">
     <button id="previous" onclick="changePage(-1)">← Précédent</button>
-    <span id="counter">1 / 5</span>
+    <span id="counter">1 / 8</span>
     <button id="next" onclick="changePage(1)">Suivant →</button>
 </div>
 
@@ -640,7 +640,7 @@ const pages = [
 </div>
 `,
 
-/* PAGE 1 — ORIGINE */
+/* PAGE 1 — ORIGINE ET OBJECTIF */
 `
 <div class="page-header">
     <div class="chapter">Première étude</div>
@@ -649,43 +649,47 @@ const pages = [
 </div>
 
 <div class="section">
-    <div class="section-label"><span>01 — Objectif initial</span></div>
+    <div class="section-label"><span>01 — Le besoin initial</span></div>
 
     <p>
-    Ces recherches visent à concevoir un composé gazeux capable
-    de perturber la perception visuelle des individus présents
-    dans sa zone de diffusion. L'objectif n'est pas de créer
-    un simple écran opaque, mais de provoquer des rémanences
-    visuelles et des perceptions trompeuses.
+    L'idée de ces recherches est née d'un constat simple :
+    dans un affrontement, la vision permet à un adversaire
+    de suivre les déplacements, d'anticiper les gestes
+    et de réagir aux mouvements de son opposant.
+    Troubler cette perception pourrait donc offrir
+    un avantage défensif important.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>02 — Problème de dispersion</span></div>
+    <div class="section-label"><span>02 — L'effet recherché</span></div>
 
     <p>
-    Un gaz ordinaire se disperse rapidement dans l'air ambiant.
-    Or, l'effet recherché exige une concentration suffisante
-    pour former et maintenir une zone de diffusion délimitée.
+    Il ne s'agit pas de produire une fumée ordinaire,
+    uniquement destinée à masquer ce qui se trouve derrière.
+    Le but est de perturber directement la perception
+    des individus exposés, en provoquant des rémanences
+    visuelles susceptibles de fausser leur appréciation
+    des mouvements et des distances.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>03 — Orientation retenue</span></div>
+    <div class="section-label"><span>03 — La difficulté principale</span></div>
 
-    <div class="info-box">
-        <p>
-        Le composé doit donc réunir deux propriétés :
-        <strong>perturber la perception visuelle</strong> et
-        <strong>ralentir sa propre dispersion</strong>.
-        </p>
-    </div>
+    <p>
+    Un tel effet perdrait rapidement son intérêt si le gaz
+    se dispersait dès sa libération. Il faut donc parvenir
+    à conserver une concentration suffisante dans une zone
+    donnée, tout en maintenant les propriétés responsables
+    de la perturbation visuelle.
+    </p>
 </div>
 
 <div class="note">
-La difficulté consiste autant à produire un gaz perturbateur
-qu'à lui permettre de conserver une forme exploitable après
-sa diffusion.
+L'objectif est de concevoir un composé capable de gêner
+la perception visuelle sans dépendre d'un simple écran
+de fumée, et dont la diffusion puisse être maîtrisée.
 </div>
 `,
 
@@ -693,14 +697,15 @@ sa diffusion.
 `
 <div class="page-header">
     <div class="chapter">Deuxième étude</div>
-    <h2>Les composants</h2>
+    <h2>Choix des composants</h2>
     <div class="ornament">❧</div>
 </div>
 
 <p>
-Deux végétaux furent retenus pour leurs propriétés
-complémentaires. Chacun remplit une fonction distincte
-dans la composition du gaz.
+La recherche des éléments nécessaires à la composition
+a conduit à retenir deux végétaux. Leur intérêt ne repose
+pas sur les mêmes propriétés : chacun doit répondre
+à une difficulté précise rencontrée lors de la conception.
 </p>
 
 <div class="component">
@@ -708,17 +713,19 @@ dans la composition du gaz.
     <h3>Baie du Mirage</h3>
 
     <p>
-    Elle constitue l'origine des propriétés perturbatrices
-    du composé. Ses caractéristiques sont responsables
-    des rémanences visuelles observées chez les individus
-    exposés au gaz.
+    La Baie du Mirage a été retenue pour ses propriétés
+    particulières sur la perception visuelle. Elle constitue
+    la source de l'effet recherché : les individus exposés
+    au composé peuvent percevoir des rémanences, comme si
+    certaines images ou certains mouvements persistaient
+    brièvement dans leur champ de vision.
     </p>
 
     <div class="separator"></div>
 
     <p>
-    <strong>Fonction :</strong> altération de la perception
-    visuelle et apparition de rémanences.
+    <strong>Rôle dans le mélange :</strong> apporter
+    les propriétés responsables de la perturbation visuelle.
     </p>
 </div>
 
@@ -727,141 +734,354 @@ dans la composition du gaz.
     <h3>Linum des Brumes</h3>
 
     <p>
-    Ce végétal fut retenu pour son mucilage. Une fois adapté
-    au mélange, celui-ci renforce sa cohésion et ralentit
-    sa dispersion dans l'environnement.
+    Le Linum des Brumes a été choisi pour le mucilage
+    qu'il produit. Cette substance présente un intérêt
+    pour la cohésion du mélange : une fois adaptée
+    à la préparation, elle contribue à ralentir
+    la dispersion du composé dans l'air ambiant.
     </p>
 
     <div class="separator"></div>
 
     <p>
-    <strong>Fonction :</strong> stabilisation et maintien
-    d'une masse gazeuse plus homogène.
+    <strong>Rôle dans le mélange :</strong> améliorer
+    la cohésion du composé et limiter sa dispersion rapide.
     </p>
 </div>
 
 <div class="note">
-La Baie du Mirage apporte l'effet recherché ; le Linum
-des Brumes contribue à sa stabilité. Aucun des deux
-ne suffit seul à remplir toutes les fonctions du composé.
+Ces deux végétaux ont été retenus pour leur complémentarité.
+La Baie du Mirage fournit l'effet recherché ; le Linum
+des Brumes aide à le maintenir après la diffusion.
 </div>
 `,
 
-/* PAGE 3 — PRINCIPE */
+/* PAGE 3 — ÉLABORATION */
 `
 <div class="page-header">
     <div class="chapter">Troisième étude</div>
-    <h2>Principe du composé</h2>
+    <h2>Élaboration du composé</h2>
     <div class="ornament">❧</div>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>01 — Association des propriétés</span></div>
+    <div class="section-label"><span>01 — Préparation de la base</span></div>
 
     <p>
-    Le composé repose sur l'association des deux éléments.
-    La substance issue de la Baie du Mirage constitue
-    le support de l'effet perturbateur et conserve
-    les propriétés responsables des rémanences visuelles.
+    La composition prend pour point de départ les propriétés
+    extraites de la Baie du Mirage. Celles-ci constituent
+    la base active du mélange et doivent être conservées
+    lors de sa transformation en composé gazeux.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>02 — Stabilisation</span></div>
+    <div class="section-label"><span>02 — Ajout du second composant</span></div>
 
     <p>
-    Le mucilage adapté du Linum des Brumes intervient
-    pour renforcer la cohésion du mélange et ralentir
-    sa dispersion. Il ne produit pas l'effet visuel :
-    il complète simplement l'action de la baie.
+    Le mucilage du Linum des Brumes est ensuite associé
+    à cette préparation. Son rôle n'est pas de modifier
+    la nature de l'effet produit par la baie, mais
+    d'intervenir sur le comportement du mélange
+    une fois celui-ci libéré dans l'air.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>03 — Schéma de principe</span></div>
+    <div class="section-label"><span>03 — Résultat de l'association</span></div>
 
-    <div class="diagram">
-        <div class="diagram-box">
-            <strong>Baie du Mirage</strong>
-            <small>Propriétés perturbatrices</small>
-        </div>
+    <p>
+    L'association des deux éléments donne naissance
+    à un composé dont les propriétés sont complémentaires.
+    La Baie du Mirage reste à l'origine de la perturbation
+    visuelle, tandis que le Linum des Brumes contribue
+    à ralentir la dispersion de la substance.
+    </p>
+</div>
 
-        <div class="arrow">↓</div>
+<div class="diagram">
+    <div class="diagram-box">
+        <strong>Baie du Mirage</strong>
+        <small>Source de l'effet perturbateur</small>
+    </div>
 
-        <div class="diagram-box">
-            <strong>Base gazeuse</strong>
-            <small>Support de diffusion</small>
-        </div>
+    <div class="arrow">↓</div>
 
-        <div class="arrow">↓</div>
+    <div class="diagram-box">
+        <strong>Base active</strong>
+        <small>Support des propriétés visuelles</small>
+    </div>
 
-        <div class="diagram-box">
-            <strong>Linum des Brumes</strong>
-            <small>Renforcement de la cohésion</small>
-        </div>
+    <div class="arrow">+</div>
 
-        <div class="arrow">↓</div>
+    <div class="diagram-box">
+        <strong>Linum des Brumes</strong>
+        <small>Apport du mucilage et de la cohésion</small>
+    </div>
 
-        <div class="diagram-box">
-            <strong>Composé stabilisé</strong>
-            <small>Effet perturbateur et dispersion ralentie</small>
-        </div>
+    <div class="arrow">↓</div>
+
+    <div class="diagram-box">
+        <strong>La Néphéliade</strong>
+        <small>Composé gazeux destiné à la diffusion</small>
     </div>
 </div>
 
 <div class="note">
-Le résultat recherché est une substance conservant ses
-propriétés perturbatrices tout en restant suffisamment
-cohérente pour être diffusée sous une forme délimitée.
+Le mélange ne repose donc pas sur deux substances
+ayant le même effet, mais sur l'association d'une
+propriété perturbatrice et d'une propriété stabilisatrice.
 </div>
 `,
 
-/* PAGE 4 — DESTINATION */
+/* PAGE 4 — PROPRIÉTÉS ET OBSERVATIONS */
 `
 <div class="page-header">
     <div class="chapter">Quatrième étude</div>
-    <h2>Conservation et destination</h2>
+    <h2>Propriétés et observations</h2>
     <div class="ornament">❧</div>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>01 — Stockage</span></div>
+    <div class="section-label"><span>01 — Perturbation visuelle</span></div>
 
     <p>
-    Le composé est destiné à être conservé dans un dispositif
-    interne spécialement conçu pour son stockage et sa diffusion :
-    le poumon artificiel.
+    La propriété principale de la Néphéliade provient
+    de la Baie du Mirage. Une personne exposée au gaz
+    peut percevoir des rémanences visuelles : certains
+    mouvements semblent se prolonger, tandis que
+    la perception de ce qui se déroule autour d'elle
+    devient moins fiable.
     </p>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>02 — Renouvellement des réserves</span></div>
+    <div class="section-label"><span>02 — Cohésion du composé</span></div>
 
     <p>
-    Un organisme fongique symbiotique est installé dans
-    un compartiment isolé du dispositif. Il participe
-    au renouvellement progressif des réserves gazeuses
-    en exploitant une réserve nutritive.
+    Le mucilage du Linum des Brumes permet au mélange
+    de conserver une meilleure cohésion après sa libération.
+    Il ralentit sa dispersion et favorise le maintien
+    d'une zone de diffusion plus homogène.
+    Cette propriété reste toutefois limitée : le gaz
+    finit par se disperser dans l'environnement.
     </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>03 — Limites constatées</span></div>
 
     <div class="info-box">
-        <h3>Limites du renouvellement</h3>
         <p>
-        Le champignon ne crée pas le composé à partir de rien.
-        Son activité dépend de ses réserves nutritives,
-        de son état et de la quantité de gaz disponible.
-        Le renouvellement n'est donc ni instantané ni illimité.
+        La Néphéliade ne rend pas les individus aveugles
+        et ne constitue pas une barrière physique.
+        Elle perturbe leur perception, sans empêcher
+        totalement de distinguer leur environnement.
         </p>
     </div>
 </div>
 
 <div class="section">
-    <div class="section-label"><span>03 — Suite des recherches</span></div>
+    <div class="section-label"><span>04 — Intérêt défensif</span></div>
 
     <p>
-    La conception du poumon artificiel, l'organisation
-    de ses compartiments et le fonctionnement de la symbiose
-    seront étudiés dans un carnet distinct.
+    Son utilisation doit avant tout permettre de gêner
+    le suivi des déplacements et de rendre les réactions
+    adverses moins précises. Elle peut ainsi offrir
+    une occasion de se repositionner, de se protéger
+    ou de couvrir le mouvement d'un allié.
+    </p>
+</div>
+
+<div class="note">
+L'effet recherché n'est pas de supprimer la vision,
+mais de rendre les informations visuelles moins fiables
+pour celui qui se trouve dans la zone de diffusion.
+</div>
+`,
+
+/* PAGE 5 — CONSERVATION ET STABILITÉ */
+`
+<div class="page-header">
+    <div class="chapter">Cinquième étude</div>
+    <h2>Conservation et stabilité</h2>
+    <div class="ornament">❧</div>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>01 — Nécessité du stockage</span></div>
+
+    <p>
+    Une fois préparée, la Néphéliade doit pouvoir être
+    conservée avant son utilisation. Une libération
+    prématurée du composé entraînerait la perte d'une
+    partie des réserves et rendrait son emploi difficile
+    à maîtriser.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>02 — Préserver les propriétés</span></div>
+
+    <p>
+    La conservation doit permettre de maintenir
+    le composé dans un espace fermé, à l'abri
+    d'une diffusion involontaire. Il faut également
+    éviter que le mélange perde sa cohésion ou que
+    ses propriétés ne deviennent irrégulières
+    avant sa libération.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>03 — Une réserve contrôlée</span></div>
+
+    <p>
+    Le stockage doit enfin permettre de disposer
+    d'une quantité de gaz utilisable au moment voulu.
+    La réserve ne peut cependant pas être considérée
+    comme inépuisable : chaque utilisation entraîne
+    une diminution de la quantité disponible.
+    </p>
+</div>
+
+<div class="info-box">
+    <h3>Points à préserver</h3>
+    <p>
+    • Empêcher toute diffusion involontaire.<br>
+    • Maintenir la cohésion du composé.<br>
+    • Préserver ses propriétés perturbatrices.<br>
+    • Conserver une réserve disponible pour l'utilisation.
+    </p>
+</div>
+
+<div class="note">
+La conservation constitue une étape indispensable :
+un composé efficace lors de sa préparation perdrait
+tout intérêt s'il ne pouvait être conservé jusqu'à
+son utilisation.
+</div>
+`,
+
+/* PAGE 6 — POUMON ARTIFICIEL */
+`
+<div class="page-header">
+    <div class="chapter">Sixième étude</div>
+    <h2>Le poumon artificiel</h2>
+    <div class="ornament">❧</div>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>01 — Destination du composé</span></div>
+
+    <p>
+    La Néphéliade a été pensée pour être utilisée au moyen
+    d'un dispositif interne : le poumon artificiel.
+    Celui-ci doit permettre de conserver une réserve
+    de gaz et de la libérer lorsque son porteur
+    souhaite employer le Voile.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>02 — Principe de fonctionnement</span></div>
+
+    <p>
+    Le dispositif repose sur plusieurs compartiments
+    ayant chacun une fonction précise. Une partie
+    est destinée à contenir la réserve de Néphéliade,
+    tandis qu'un espace distinct accueille un organisme
+    fongique chargé de participer à son renouvellement.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>03 — Le rôle du champignon</span></div>
+
+    <p>
+    Le champignon vit dans un compartiment isolé
+    et se nourrit d'une réserve nutritive prévue
+    à cet effet. Son activité lui permet de reproduire
+    progressivement le composé lorsque les réserves
+    diminuent, contribuant ainsi à leur renouvellement.
+    </p>
+</div>
+
+<div class="info-box">
+    <h3>Une production limitée</h3>
+    <p>
+    Ce renouvellement n'est ni immédiat ni illimité.
+    Il dépend de l'état du champignon et de la quantité
+    de nutriments dont il dispose. Le dispositif
+    doit donc conserver une réserve initiale
+    et ne peut pas fonctionner indéfiniment sans entretien.
+    </p>
+</div>
+
+<div class="note">
+Le poumon artificiel ne se contente pas de stocker
+la Néphéliade : il doit également permettre d'en
+entretenir progressivement les réserves. Sa conception
+fera l'objet d'un carnet distinct.
+</div>
+`,
+
+/* PAGE 7 — BILAN */
+`
+<div class="page-header">
+    <div class="chapter">Septième étude</div>
+    <h2>Bilan des recherches</h2>
+    <div class="ornament">❧</div>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>01 — Résultat obtenu</span></div>
+
+    <p>
+    Les recherches ont permis d'établir la composition
+    d'un gaz reposant sur deux propriétés complémentaires.
+    La Baie du Mirage apporte l'effet perturbateur
+    recherché, tandis que le Linum des Brumes contribue
+    à ralentir la dispersion du mélange.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>02 — Utilité du composé</span></div>
+
+    <p>
+    La Néphéliade est destinée à soutenir une approche
+    défensive du combat. En troublant la perception
+    visuelle des individus présents dans sa zone
+    de diffusion, elle peut rendre leurs réactions
+    moins précises et offrir à son utilisateur
+    une occasion de se protéger ou de se repositionner.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>03 — Limites à prendre en compte</span></div>
+
+    <p>
+    Le composé reste soumis à sa propre dispersion
+    et à la quantité disponible dans le dispositif.
+    Son efficacité dépend donc autant de ses propriétés
+    que de sa conservation et de la manière dont
+    il est libéré.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>04 — Suite du projet</span></div>
+
+    <p>
+    La composition du gaz étant définie, les recherches
+    peuvent désormais se poursuivre sur le dispositif
+    destiné à le conserver et à le diffuser.
+    Le prochain carnet sera consacré à la conception
+    du poumon artificiel, à ses différents compartiments
+    et au fonctionnement de l'organisme fongique
+    chargé du renouvellement des réserves.
     </p>
 </div>
 
