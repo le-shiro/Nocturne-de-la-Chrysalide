@@ -265,6 +265,19 @@ p {
     line-height: 1.35;
 }
 
+/* IMAGE BOTANIQUE — PAGE 3 */
+
+.botanical-image {
+    float: right;
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    margin: 0 0 12px 18px;
+    padding: 4px;
+    border: 1px solid rgba(139,111,65,.5);
+    background: rgba(255,255,255,.12);
+}
+
 /* SCHÉMA */
 
 .diagram {
@@ -701,8 +714,6 @@ button:disabled {
         font-size: 12px;
     }
 
-    /* Ajustements du sommaire sur petits écrans */
-
     .toc-intro {
         margin: 12px 8px 15px;
         padding: 8px 12px;
@@ -722,6 +733,14 @@ button:disabled {
 
     .toc-annotation {
         margin-top: 12px;
+    }
+
+    /* Image plus petite sur les écrans bas */
+
+    .botanical-image {
+        width: 115px;
+        height: 115px;
+        margin-left: 12px;
     }
 }
 </style>
@@ -828,7 +847,7 @@ const pages = [
             <span class="toc-page">III</span>
         </div>
     </div>
-    
+
     <div class="toc-annotation">
         <span>« Toute préparation exige de comprendre ce qui la compose. »</span>
         <small>— Note de recherche</small>
@@ -845,62 +864,71 @@ const pages = [
     <div class="ornament">═══════ ❖ ═══════</div>
 </div>
 
-<div class="section">
-    <div class="section-label"><span>01 — Présentation du végétal</span></div>
+<div class="botanical-page">
 
-    <p>
-    La Baie du Mirage est un végétal dont les fruits
-    présentent des propriétés particulières sur la
-    perception visuelle. Son intérêt dans ces recherches
-    repose sur sa capacité à troubler les informations
-    transmises par la vue, sans pour autant supprimer
-    complètement la perception de l'environnement.
-    </p>
-</div>
+    <img
+        src="./BaieDuMirage.png"
+        class="botanical-image"
+    >
 
-<div class="section">
-    <div class="section-label"><span>02 — Propriété principale</span></div>
+    <div class="section">
+        <div class="section-label"><span>01 — Présentation du végétal</span></div>
 
-    <p>
-    L'exposition à ses principes actifs provoque
-    l'apparition de rémanences visuelles. Certaines
-    images semblent persister brièvement, tandis que
-    les mouvements observés peuvent paraître décalés
-    ou se prolonger au-delà de leur déplacement réel.
-    </p>
+        <p>
+        La Baie du Mirage est un végétal dont les fruits
+        présentent des propriétés particulières sur la
+        perception visuelle. Son intérêt dans ces recherches
+        repose sur sa capacité à troubler les informations
+        transmises par la vue, sans pour autant supprimer
+        complètement la perception de l'environnement.
+        </p>
+    </div>
 
-    <p>
-    Ces perturbations rendent le suivi d'une cible
-    moins fiable et compliquent l'appréciation
-    de ses déplacements.
-    </p>
-</div>
+    <div class="section">
+        <div class="section-label"><span>02 — Propriété principale</span></div>
 
-<div class="section">
-    <div class="section-label"><span>03 — Intérêt pour les recherches</span></div>
+        <p>
+        L'exposition à ses principes actifs provoque
+        l'apparition de rémanences visuelles. Certaines
+        images semblent persister brièvement, tandis que
+        les mouvements observés peuvent paraître décalés
+        ou se prolonger au-delà de leur déplacement réel.
+        </p>
 
-    <p>
-    Cette propriété présente un intérêt défensif évident.
-    Un adversaire dont la perception visuelle est altérée
-    éprouve davantage de difficultés à suivre les gestes,
-    anticiper les déplacements et évaluer correctement
-    les distances.
-    </p>
-</div>
+        <p>
+        Ces perturbations rendent le suivi d'une cible
+        moins fiable et compliquent l'appréciation
+        de ses déplacements.
+        </p>
+    </div>
 
-<div class="info-box">
-    <h3>Effet recherché</h3>
-    <p>
-    Obtenir une perturbation visuelle suffisamment
-    prononcée pour gêner les réactions d'un individu,
-    sans dépendre d'un simple écran de fumée.
-    </p>
-</div>
+    <div class="section">
+        <div class="section-label"><span>03 — Intérêt pour les recherches</span></div>
 
-<div class="note">
-La Baie du Mirage constitue le composant actif
-de la Néphéliade. C'est d'elle que provient
-la propriété perturbatrice du futur composé.
+        <p>
+        Cette propriété présente un intérêt défensif évident.
+        Un adversaire dont la perception visuelle est altérée
+        éprouve davantage de difficultés à suivre les gestes,
+        anticiper les déplacements et évaluer correctement
+        les distances.
+        </p>
+    </div>
+
+    <div class="info-box">
+        <h3>Effet recherché</h3>
+        <p>
+        Obtenir une perturbation visuelle suffisamment
+        prononcée pour gêner les réactions d'un individu,
+        sans dépendre d'un simple écran de fumée.
+        </p>
+    </div>
+
+    <div class="note">
+    La Baie du Mirage constitue le composant actif
+    de la Néphéliade. C'est d'elle que provient
+    la propriété perturbatrice du futur composé.
+    </div>
+
 </div>
 `,
 
