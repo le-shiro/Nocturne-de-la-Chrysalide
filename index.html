@@ -1,3 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nocturne de la Chrysalide — Premier Carnet</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --purple: #281a31;
+    --purple-light: #503657;
+    --gold: #b5965b;
+    --gold-light: #dfc991;
+    --paper: #eadfc5;
+    --ink: #34283a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background: radial-gradient(ellipse at center, #49334f, #211626 80%);
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.header {
+    text-align: center;
+    flex-shrink: 0;
+    margin-bottom: 12px;
+}
+
+.header h1 {
+    font-family: 'IM Fell English', serif;
+    font-weight: normal;
+    font-size: clamp(18px, 2.5vw, 25px);
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.header p {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 10px;
+    opacity: .7;
+    margin: 4px 0 0;
+}
+
+.book {
+    width: min(94vw, 620px, calc((100dvh - 125px) * .75));
+    aspect-ratio: 3 / 4;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.page {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: clamp(32px, 5vw, 47px);
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.25), transparent 50%),
+        radial-gradient(ellipse at 80% 85%, rgba(120,80,40,.12), transparent 55%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(90,60,30,.025) 0px,
+            rgba(90,60,30,.025) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        var(--paper);
+    border: 7px solid #392342;
+    outline: 1px solid var(--gold);
+    outline-offset: -12px;
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.55),
+        inset 0 0 40px rgba(91,55,26,.18);
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(126,91,47,.45);
+    pointer-events: none;
+}
+
+.page.cover-page {
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.07), transparent 35%),
+        radial-gradient(ellipse at 30% 20%, #493052, transparent 65%),
+        linear-gradient(145deg, #392342, #24152d 65%, #1b1022);
+    border: 12px solid #211328;
+    outline: 2px solid var(--gold);
+    outline-offset: -17px;
+    box-shadow:
+        0 25px 55px rgba(0,0,0,.7),
+        inset 5px 0 12px rgba(0,0,0,.35),
+        inset 0 0 35px rgba(0,0,0,.25);
+}
+
+.page.cover-page::before {
+    inset: 23px;
+    border: 1px solid rgba(223,201,145,.65);
+}
+
+/* CONTENU ET TRANSITION */
+
+#pageContent {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+#pageContent.changing {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+/* TITRES */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 13px;
+    flex-shrink: 0;
+}
+
+.chapter {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #806344;
+}
+
+h2 {
+    font-family: 'IM Fell English', serif;
+    font-weight: normal;
+    font-size: clamp(26px, 3.8vw, 32px);
+    line-height: 1.08;
+    text-align: center;
+    color: #382342;
+    margin: 8px 0;
+}
+
+h3 {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(18px, 2.4vw, 21px);
+    font-weight: normal;
+    color: #54365c;
+    margin: 0 0 5px;
+}
+
+/* TEXTE */
+
+p {
+    font-size: clamp(13px, 1.8vw, 15px);
+    line-height: 1.34;
+    text-align: justify;
+    margin: 5px 0;
+}
+
+.ornament {
+    text-align: center;
+    color: #96713e;
+    font-size: 19px;
+    letter-spacing: 6px;
+    margin: 5px 0 8px;
+}
+
+.separator {
+    width: 65%;
+    height: 1px;
+    background: #a68a5b;
+    margin: 10px auto;
+}
+
+/* SECTIONS */
+
+.section {
+    margin: 9px 0;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.section-label span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #927044;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.section-label::after {
+    content: "";
+    height: 1px;
+    background: rgba(146,112,68,.5);
+    flex: 1;
+}
+
+.info-box {
+    border: 1px solid rgba(110,78,43,.5);
+    padding: 10px 13px;
+    margin: 8px 0;
+    background: rgba(255,255,255,.16);
+}
+
+.info-box p {
+    margin: 0;
+}
+
+.component {
+    border: 1px solid rgba(110,78,43,.45);
+    padding: 11px 13px;
+    margin: 9px 0;
+    background: rgba(255,255,255,.12);
+}
+
+.component-number {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #927044;
+    margin-bottom: 4px;
+}
+
+.component p {
+    margin: 4px 0;
+}
+
+.note {
+    margin: 10px 0;
+    padding: 9px 12px;
+    border-left: 3px solid #927044;
+    background: rgba(130,98,57,.10);
+    font-style: italic;
+    font-size: clamp(12px, 1.65vw, 14px);
+    line-height: 1.35;
+}
+
+/* SCHÉMA */
+
+.diagram {
+    margin: 8px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.diagram-box {
+    width: 88%;
+    padding: 7px 9px;
+    border: 1px solid #947449;
+    text-align: center;
+    background: rgba(255,255,255,.16);
+}
+
+.diagram-box strong {
+    display: block;
+    font-family: 'IM Fell English', serif;
+    font-size: 17px;
+    font-weight: normal;
+    color: #54365c;
+}
+
+.diagram-box small {
+    display: block;
+    font-size: 11px;
+    margin-top: 2px;
+    color: #76664f;
+}
+
+.arrow {
+    color: #87663e;
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* TAMPON */
+
+.seal {
+    width: 125px;
+    height: 125px;
+    margin: 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.seal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.seal.small {
+    width: 60px;
+    height: 60px;
+    margin: 7px auto;
+}
+
+/* COUVERTURE */
+
+.cover {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 0 !important;
+}
+
+.cover .book-number {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+}
+
+.cover h2 {
+    font-size: clamp(36px, 6vw, 50px);
+    line-height: 1.15;
+    margin: 18px 0;
+    color: #ead5a0;
+    text-shadow: 0 2px 5px rgba(0,0,0,.5);
+}
+
+.cover .subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(18px, 2.7vw, 21px);
+    color: var(--gold-light);
+}
+
+.cover .separator {
+    background: #b5965b;
+    margin: 12px auto;
+}
+
+.cover .seal {
+    width: clamp(110px, 20vw, 155px);
+    height: clamp(110px, 20vw, 155px);
+    margin: 25px auto 20px;
+}
+
+.cover .edition {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+}
+
+/* NUMÉRO DE PAGE */
+
+.page-number {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #806344;
+    z-index: 2;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-shrink: 0;
+    margin-top: 12px;
+}
+
+button {
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    background: rgba(25,14,32,.7);
+    padding: 8px 15px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: var(--purple-light);
+}
+
+button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+#counter {
+    font-size: 12px;
+    letter-spacing: 2px;
+    min-width: 45px;
+    text-align: center;
+}
+
+/* ÉCRANS MOYENS */
+
+@media (max-height: 750px) {
+    .page {
+        padding: 30px 35px;
+    }
+
+    p {
+        font-size: 13px;
+        line-height: 1.28;
+    }
+
+    .section {
+        margin: 7px 0;
+    }
+
+    .component {
+        padding: 9px 11px;
+        margin: 7px 0;
+    }
+
+    .note {
+        margin: 8px 0;
+        padding: 8px 10px;
+    }
+
+    .diagram-box {
+        padding: 6px 8px;
+    }
+
+    .page-header {
+        margin-bottom: 9px;
+    }
+}
+
+/* ÉCRANS BAS */
+
+@media (max-height: 620px) {
+    body {
+        padding: 5px;
+    }
+
+    .header {
+        margin-bottom: 5px;
+    }
+
+    .header h1 {
+        font-size: 17px;
+    }
+
+    .header p {
+        font-size: 9px;
+    }
+
+    .navigation {
+        margin-top: 5px;
+    }
+
+    .book {
+        width: min(94vw, 620px, calc((100dvh - 95px) * .75));
+    }
+
+    .page {
+        padding: 23px 27px;
+    }
+
+    p {
+        font-size: 11.5px;
+        line-height: 1.2;
+        margin: 3px 0;
+    }
+
+    h2 {
+        font-size: 23px;
+        margin: 5px 0;
+    }
+
+    h3 {
+        font-size: 17px;
+    }
+
+    .page-header {
+        margin-bottom: 4px;
+    }
+
+    .chapter {
+        font-size: 9px;
+    }
+
+    .ornament {
+        font-size: 15px;
+        margin: 2px 0 4px;
+    }
+
+    .section {
+        margin: 4px 0;
+    }
+
+    .section-label {
+        margin-bottom: 2px;
+    }
+
+    .section-label span {
+        font-size: 9px;
+    }
+
+    .component {
+        padding: 6px 8px;
+        margin: 4px 0;
+    }
+
+    .component-number {
+        font-size: 8px;
+    }
+
+    .info-box {
+        padding: 6px 8px;
+        margin: 4px 0;
+    }
+
+    .note {
+        font-size: 10.5px;
+        line-height: 1.2;
+        margin: 5px 0;
+        padding: 5px 8px;
+    }
+
+    .diagram {
+        margin: 3px 0;
+        gap: 1px;
+    }
+
+    .diagram-box {
+        padding: 3px 5px;
+    }
+
+    .diagram-box strong {
+        font-size: 14px;
+    }
+
+    .diagram-box small {
+        font-size: 9px;
+    }
+
+    .seal.small {
+        width: 40px;
+        height: 40px;
+        margin: 3px auto;
+    }
+
+    .page-number {
+        bottom: 13px;
+    }
+
+    button {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Archives de Recherches d'Eiji Nokuzo</h1>
+</div>
+
+<div class="book">
+    <div class="page" id="page">
+        <div id="pageContent"></div>
+        <div class="page-number" id="pageNumber"></div>
+    </div>
+</div>
+
+<div class="navigation">
+    <button id="previous" onclick="changePage(-1)">← Précédent</button>
+    <span id="counter">1 / 8</span>
+    <button id="next" onclick="changePage(1)">Suivant →</button>
+</div>
+
+<script>
+
+const personalSeal = `
+<div class="seal">
+    <img src="./tampon-eiji.png" alt="Tampon personnel">
+</div>
+`;
+
 
 const pages = [
 
@@ -513,3 +1132,71 @@ ${personalSeal.replace('class="seal"', 'class="seal small"')}
 </div>
 `
 ];
+
+
+let currentPage = 0;
+let changingPage = false;
+
+function renderPage() {
+    const page = document.getElementById("page");
+
+    page.classList.toggle("cover-page", currentPage === 0);
+
+    document.getElementById("pageContent").innerHTML =
+        pages[currentPage];
+
+    document.getElementById("pageNumber").textContent =
+        currentPage === 0 ? "" : "— " + currentPage + " —";
+
+    document.getElementById("counter").textContent =
+        (currentPage + 1) + " / " + pages.length;
+
+    document.getElementById("previous").disabled =
+        currentPage === 0;
+
+    document.getElementById("next").disabled =
+        currentPage === pages.length - 1;
+}
+
+function changePage(direction) {
+    if (changingPage) return;
+
+    const nextPage = Math.max(
+        0,
+        Math.min(currentPage + direction, pages.length - 1)
+    );
+
+    if (nextPage === currentPage) return;
+
+    changingPage = true;
+
+    const pageContent = document.getElementById("pageContent");
+    pageContent.classList.add("changing");
+
+    setTimeout(() => {
+        currentPage = nextPage;
+        renderPage();
+
+        const newContent = document.getElementById("pageContent");
+        newContent.classList.add("changing");
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                newContent.classList.remove("changing");
+                changingPage = false;
+            });
+        });
+    }, 250);
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowRight") changePage(1);
+    if (event.key === "ArrowLeft") changePage(-1);
+});
+
+renderPage();
+
+</script>
+
+</body>
+</html>
