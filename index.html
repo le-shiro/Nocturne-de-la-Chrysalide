@@ -4,18 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Carnet I — Étude du composé gazeux</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --purple: #24142e;
-    --purple-light: #493052;
-    --gold: #c6a45c;
-    --gold-light: #e4ce91;
-    --paper: #e8d9b6;
-    --ink: #34243b;
+    --purple: #281a31;
+    --purple-light: #503657;
+    --gold: #b5965b;
+    --gold-light: #dfc991;
+    --paper: #eadfc5;
+    --ink: #34283a;
+    --muted: #76664f;
 }
 
 * {
@@ -25,50 +27,46 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background:
-        radial-gradient(ellipse at center, #49334f 0%, #211626 75%);
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
+    padding: 35px 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 35px 15px;
+    background:
+        radial-gradient(ellipse at center, #49334f 0%, #211626 78%);
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
 }
 
 .header {
     text-align: center;
-    margin-bottom: 22px;
+    margin-bottom: 25px;
 }
 
 .header h1 {
     font-family: 'IM Fell English', serif;
-    font-size: 27px;
     font-weight: normal;
+    font-size: 29px;
     letter-spacing: 3px;
     margin: 0;
-    color: var(--gold-light);
 }
 
 .header p {
-    margin: 7px 0 0;
-    font-size: 13px;
-    letter-spacing: 3px;
-    opacity: .7;
     text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    opacity: .7;
+    margin-top: 7px;
 }
 
 .book {
-    width: min(100%, 510px);
-    perspective: 1200px;
+    width: min(94vw, 620px);
 }
 
 .page {
     position: relative;
     width: 100%;
-    aspect-ratio: 3 / 4;
-    min-height: 0;
-    padding: clamp(24px, 6vw, 48px);
+    min-height: 850px;
+    padding: 58px 60px 42px;
     overflow: hidden;
     color: var(--ink);
     background:
@@ -82,20 +80,18 @@ body {
             transparent 4px
         ),
         var(--paper);
-    border: 7px solid #392342;
+    border: 8px solid #392342;
     outline: 1px solid var(--gold);
-    outline-offset: -12px;
+    outline-offset: -13px;
     box-shadow:
         0 25px 60px rgba(0,0,0,.55),
-        inset 0 0 35px rgba(91,55,26,.18);
-    display: flex;
-    flex-direction: column;
+        inset 0 0 40px rgba(91,55,26,.18);
 }
 
 .page::before {
     content: "";
     position: absolute;
-    inset: 18px;
+    inset: 20px;
     border: 1px solid rgba(126,91,47,.45);
     pointer-events: none;
 }
@@ -103,61 +99,199 @@ body {
 .page-content {
     position: relative;
     z-index: 1;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
 }
 
-.page-number {
+.page-header {
     text-align: center;
-    margin-top: 20px;
-    font-size: 13px;
+    margin-bottom: 27px;
+}
+
+.page-header .chapter {
+    font-size: 12px;
+    text-transform: uppercase;
     letter-spacing: 3px;
-    color: #806344;
+    color: var(--muted);
+}
+
+h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: 37px;
+    font-weight: normal;
+    text-align: center;
+    color: #382342;
+    line-height: 1.15;
+    margin: 10px 0;
+}
+
+h3 {
+    font-family: 'IM Fell English', serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: #54365c;
+    margin: 0 0 7px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.55;
+    text-align: justify;
+    margin: 8px 0;
 }
 
 .ornament {
     text-align: center;
     color: #96713e;
-    font-size: 23px;
+    font-size: 22px;
     letter-spacing: 8px;
-    margin: 10px 0 20px;
+    margin: 15px 0 20px;
 }
 
-h2 {
-    font-family: 'IM Fell English', serif;
-    font-size: clamp(25px, 5vw, 35px);
-    font-weight: normal;
+.separator {
+    width: 65%;
+    height: 1px;
+    background: #a68a5b;
+    margin: 20px auto;
+}
+
+.section {
+    margin: 20px 0;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.section-label span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #927044;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.section-label::after {
+    content: "";
+    height: 1px;
+    background: rgba(146,112,68,.5);
+    flex: 1;
+}
+
+.info-box {
+    border: 1px solid rgba(110,78,43,.5);
+    padding: 17px 19px;
+    margin: 16px 0;
+    background: rgba(255,255,255,.16);
+}
+
+.info-box p {
+    margin: 0;
+}
+
+.info-box strong {
+    color: #54365c;
+}
+
+.note {
+    margin: 22px 0;
+    padding: 15px 18px;
+    border-left: 3px solid #927044;
+    background: rgba(130,98,57,.10);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.component {
+    border: 1px solid rgba(110,78,43,.45);
+    padding: 18px;
+    margin: 17px 0;
+    background: rgba(255,255,255,.12);
+}
+
+.component-number {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #927044;
+    margin-bottom: 5px;
+}
+
+.component h3 {
+    margin-bottom: 8px;
+}
+
+.component p {
+    margin: 0;
+}
+
+.diagram {
+    margin: 25px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.diagram-box {
+    width: 88%;
+    padding: 13px;
+    border: 1px solid #947449;
     text-align: center;
-    margin: 5px 0 15px;
-    color: #382342;
+    background: rgba(255,255,255,.16);
 }
 
-h3 {
+.diagram-box strong {
+    display: block;
     font-family: 'IM Fell English', serif;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: normal;
     color: #54365c;
-    margin: 18px 0 7px;
 }
 
-p {
-    font-size: clamp(15px, 2.7vw, 18px);
-    line-height: 1.55;
-    margin: 8px 0;
-    text-align: justify;
+.diagram-box small {
+    display: block;
+    font-size: 14px;
+    margin-top: 3px;
+    color: var(--muted);
 }
 
-.small-title {
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 12px;
-    color: #806344;
+.arrow {
+    color: #87663e;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.stamp {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin: 20px auto;
+    opacity: .85;
+    filter:
+        brightness(0)
+        saturate(100%)
+        invert(62%)
+        sepia(35%)
+        saturate(550%)
+        hue-rotate(5deg);
+}
+
+.stamp.small {
+    width: 65px;
+    height: 65px;
+    margin: 12px auto;
+    opacity: .65;
 }
 
 .cover {
+    min-height: 730px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
     text-align: center;
 }
@@ -167,88 +301,33 @@ p {
     letter-spacing: 5px;
     text-transform: uppercase;
     color: #806344;
-    margin-bottom: 35px;
 }
 
 .cover h2 {
-    font-size: clamp(32px, 7vw, 48px);
+    font-size: 49px;
     line-height: 1.15;
-    margin: 15px 0;
+    margin: 20px 0;
 }
 
 .cover .subtitle {
     font-family: 'IM Fell English', serif;
     font-style: italic;
-    font-size: 19px;
-    margin-top: 15px;
-    text-align: center;
-}
-
-.cover .seal {
-    margin: 40px auto 0;
-    width: 85px;
-    height: 85px;
-    border: 1px solid #9d7c45;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    color: #8d6a3b;
-}
-
-.separator {
-    width: 65%;
-    height: 1px;
-    background: #a68a5b;
-    margin: 18px auto;
-}
-
-.note {
-    margin-top: 20px;
-    padding: 12px 15px;
-    border-left: 3px solid #927044;
-    background: rgba(130,98,57,.09);
-    font-style: italic;
-    font-size: 16px;
-}
-
-.component {
-    border: 1px solid rgba(110,78,43,.5);
-    padding: 13px;
-    margin: 10px 0;
-    background: rgba(255,255,255,.13);
-}
-
-.component strong {
-    display: block;
-    font-family: 'IM Fell English', serif;
     font-size: 20px;
-    color: #54365c;
-    margin-bottom: 4px;
+    color: #66536b;
 }
 
-.diagram {
-    margin: 18px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
+.cover .stamp {
+    width: 165px;
+    height: 165px;
+    margin: 45px auto 20px;
 }
 
-.diagram-box {
-    width: 85%;
-    padding: 10px;
-    border: 1px solid #947449;
+.page-number {
     text-align: center;
-    font-family: 'IM Fell English', serif;
-    font-size: 17px;
-    background: rgba(255,255,255,.15);
-}
-
-.arrow {
-    color: #87663e;
-    font-size: 21px;
+    margin-top: 35px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #806344;
 }
 
 .navigation {
@@ -287,17 +366,36 @@ button:disabled {
     text-align: center;
 }
 
-@media (max-width: 550px) {
+@media (max-width: 650px) {
     body {
-        padding: 20px 10px;
+        padding: 20px 8px;
+    }
+
+    .book {
+        width: 96vw;
     }
 
     .page {
-        padding: 30px 25px;
+        min-height: 780px;
+        padding: 48px 30px 35px;
+    }
+
+    h2 {
+        font-size: 31px;
     }
 
     p {
-        line-height: 1.4;
+        font-size: 16px;
+        line-height: 1.45;
+    }
+
+    .cover h2 {
+        font-size: 39px;
+    }
+
+    .info-box,
+    .component {
+        padding: 13px;
     }
 }
 </style>
@@ -311,7 +409,7 @@ button:disabled {
 </div>
 
 <div class="book">
-    <div class="page" id="page">
+    <div class="page">
         <div class="page-content" id="pageContent"></div>
         <div class="page-number" id="pageNumber"></div>
     </div>
@@ -324,155 +422,275 @@ button:disabled {
 </div>
 
 <script>
+
 const pages = [
 
 /* PAGE 1 — COUVERTURE */
 `
-<div class="cover page-content">
+<div class="cover">
     <div class="book-number">Carnet premier</div>
     <div class="ornament">✧ ─── ✧</div>
+
     <h2>Étude du<br>composé gazeux</h2>
+
     <div class="separator"></div>
-    <div class="subtitle">Origine, propriétés et stabilisation</div>
-    <div class="seal">❧</div>
-    <div class="ornament" style="margin-top:35px;">✧ ─── ✧</div>
+
+    <div class="subtitle">
+        Origine, propriétés et stabilisation
+    </div>
+
+    <img class="stamp" src="embleme.webp" alt="Emblème du carnet">
+
+    <div class="ornament">✧ ─── ✧</div>
 </div>
 `,
 
-/* PAGE 2 — ORIGINE */
+/* PAGE 2 — OBJECTIF */
 `
-<div class="small-title">Première étude</div>
-<h2>Origine des recherches</h2>
-<div class="ornament">❧</div>
+<div class="page-header">
+    <div class="chapter">Première étude</div>
+    <h2>Origine des recherches</h2>
+    <div class="ornament">❧</div>
+</div>
 
-<p>
-L'objectif initial de ces recherches fut de concevoir un composé gazeux
-capable de perturber la perception visuelle de toute personne se trouvant
-à proximité de son diffuseur.
-</p>
+<div class="section">
+    <div class="section-label"><span>01 — Objectif initial</span></div>
 
-<p>
-Il ne s'agissait pas simplement de produire un écran opaque, mais de
-provoquer une altération persistante de la vision, donnant naissance
-à des rémanences visuelles et à des perceptions trompeuses.
-</p>
+    <p>
+    L'objectif de ces recherches fut de concevoir un composé gazeux
+    capable de perturber la perception visuelle de toute personne
+    se trouvant dans sa zone de diffusion.
+    </p>
 
-<p>
-Une seconde difficulté apparut rapidement : le gaz devait conserver
-une certaine cohésion afin de former une zone relativement stable,
-plutôt que de se disperser immédiatement dans l'air ambiant.
-</p>
+    <p>
+    Il ne s'agissait pas simplement de produire un écran opaque,
+    mais de provoquer une altération de la vision donnant naissance
+    à des rémanences visuelles et à des perceptions trompeuses.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>02 — Problème de dispersion</span></div>
+
+    <p>
+    Une première difficulté apparut rapidement : un gaz ordinaire
+    tend à se disperser dans l'air ambiant. Or, l'effet recherché
+    nécessitait une présence suffisamment concentrée et cohérente
+    pour former une zone délimitée.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>03 — Orientation retenue</span></div>
+
+    <div class="info-box">
+        <p>
+        Le composé devait donc réunir deux propriétés essentielles :
+        <strong>perturber la perception visuelle</strong> et
+        <strong>limiter sa propre dispersion</strong>.
+        </p>
+    </div>
+</div>
 
 <div class="note">
-Le composé devait ainsi réunir deux propriétés essentielles :
-perturber la perception et limiter sa propre dispersion.
+La difficulté ne résidait pas uniquement dans la création
+d'un gaz perturbateur, mais dans sa capacité à conserver
+une forme exploitable après sa diffusion.
 </div>
 `,
 
 /* PAGE 3 — COMPOSANTS */
 `
-<div class="small-title">Deuxième étude</div>
-<h2>Les composants</h2>
-<div class="ornament">❧</div>
+<div class="page-header">
+    <div class="chapter">Deuxième étude</div>
+    <h2>Les composants</h2>
+    <div class="ornament">❧</div>
+</div>
+
+<p>
+Deux éléments végétaux furent retenus pour leurs propriétés
+complémentaires. Leur rôle au sein du composé reste distinct.
+</p>
 
 <div class="component">
-    <strong>Baie du Mirage</strong>
+    <div class="component-number">Composant principal — I</div>
+    <h3>Baie du Mirage</h3>
+
     <p>
-    Élément principal du composé. Cette baie constitue l'origine
-    des propriétés perturbatrices du gaz, responsables des rémanences
-    visuelles observées chez les individus exposés.
+    La Baie du Mirage constitue l'origine des propriétés
+    perturbatrices du composé. Elle apporte les caractéristiques
+    responsables des rémanences visuelles observées chez les
+    individus exposés au gaz.
+    </p>
+
+    <div class="separator"></div>
+
+    <p>
+    <strong>Fonction recherchée :</strong> altération de la
+    perception visuelle et apparition de rémanences.
     </p>
 </div>
 
 <div class="component">
-    <strong>Linum des Brumes</strong>
+    <div class="component-number">Composant secondaire — II</div>
+    <h3>Linum des Brumes</h3>
+
     <p>
-    Végétal employé pour ses propriétés de cohésion. Son mucilage,
-    une fois adapté au composé, permet de ralentir sa dispersion
-    et de favoriser le maintien d'une masse gazeuse plus homogène.
+    Ce végétal fut retenu pour les propriétés de son mucilage.
+    Une fois adapté au composé, celui-ci contribue à renforcer
+    sa cohésion et à ralentir sa dispersion dans l'environnement.
+    </p>
+
+    <div class="separator"></div>
+
+    <p>
+    <strong>Fonction recherchée :</strong> stabilisation et
+    maintien d'une masse gazeuse plus homogène.
     </p>
 </div>
 
 <div class="note">
-La Baie du Mirage apporte l'effet recherché. Le Linum des Brumes
-contribue à sa stabilité. Aucun des deux éléments ne remplit
-seul l'ensemble des fonctions du composé.
+La Baie du Mirage apporte l'effet recherché. Le Linum des
+Brumes contribue à sa stabilité. Aucun de ces éléments ne
+remplit seul l'ensemble des fonctions du composé.
 </div>
 `,
 
-/* PAGE 4 — PREPARATION */
+/* PAGE 4 — FONCTIONNEMENT */
 `
-<div class="small-title">Troisième étude</div>
-<h2>Préparation du composé</h2>
-<div class="ornament">❧</div>
-
-<p>
-Le composé repose sur l'association des propriétés de ses deux
-éléments principaux. Leur rôle doit rester distinct afin de
-préserver les caractéristiques recherchées.
-</p>
-
-<div class="diagram">
-    <div class="diagram-box">Baie du Mirage<br><small>Propriétés perturbatrices</small></div>
-    <div class="arrow">↓</div>
-    <div class="diagram-box">Base gazeuse<br><small>Support du composé</small></div>
-    <div class="arrow">↓</div>
-    <div class="diagram-box">Linum des Brumes<br><small>Cohésion et stabilisation</small></div>
-    <div class="arrow">↓</div>
-    <div class="diagram-box"><strong>Composé gazeux stabilisé</strong></div>
+<div class="page-header">
+    <div class="chapter">Troisième étude</div>
+    <h2>Principe du composé</h2>
+    <div class="ornament">❧</div>
 </div>
 
-<p>
-Le résultat recherché est une substance capable de conserver
-ses propriétés perturbatrices tout en restant suffisamment
+<div class="section">
+    <div class="section-label"><span>01 — Association des propriétés</span></div>
+
+    <p>
+    Le fonctionnement du composé repose sur l'association
+    des propriétés de ses deux éléments principaux.
+    La substance issue de la Baie du Mirage constitue
+    le support de l'effet perturbateur.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>02 — Stabilisation</span></div>
+
+    <p>
+    Le mucilage adapté du Linum des Brumes intervient ensuite
+    pour favoriser la cohésion du mélange et ralentir sa
+    dispersion. Il ne produit pas l'effet visuel et ne
+    remplace pas la fonction de la baie.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>03 — Schéma de principe</span></div>
+
+    <div class="diagram">
+        <div class="diagram-box">
+            <strong>Baie du Mirage</strong>
+            <small>Origine des propriétés perturbatrices</small>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="diagram-box">
+            <strong>Base gazeuse</strong>
+            <small>Support de diffusion</small>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="diagram-box">
+            <strong>Linum des Brumes</strong>
+            <small>Contribution à la cohésion</small>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="diagram-box">
+            <strong>Composé gazeux stabilisé</strong>
+            <small>Effet perturbateur et dispersion ralentie</small>
+        </div>
+    </div>
+</div>
+
+<div class="note">
+Le résultat recherché est une substance conservant ses
+propriétés perturbatrices tout en restant suffisamment
 cohérente pour être diffusée sous une forme délimitée.
-</p>
+</div>
 `,
 
 /* PAGE 5 — DESTINATION */
 `
-<div class="small-title">Quatrième étude</div>
-<h2>Destination du composé</h2>
-<div class="ornament">❧</div>
-
-<p>
-Une fois obtenu, le composé est destiné à être conservé dans
-un dispositif interne conçu spécialement pour son stockage
-et sa diffusion : le poumon artificiel.
-</p>
-
-<p>
-Ce dispositif accueille également un organisme fongique
-symbiotique, installé dans un compartiment isolé. Celui-ci
-participe au renouvellement progressif des réserves gazeuses
-en exploitant une réserve nutritive prévue à cet effet.
-</p>
-
-<div class="note">
-Le champignon ne crée pas le composé à partir de rien :
-son fonctionnement dépend de ses réserves nutritives,
-de son état et de la quantité de gaz disponible.
+<div class="page-header">
+    <div class="chapter">Quatrième étude</div>
+    <h2>Conservation et destination</h2>
+    <div class="ornament">❧</div>
 </div>
 
-<p>
-La conception de ce dispositif, ainsi que le fonctionnement
-de la symbiose, feront l'objet d'un carnet de recherche distinct.
-</p>
+<div class="section">
+    <div class="section-label"><span>01 — Stockage</span></div>
 
-<div class="ornament" style="margin-top:auto;">✧ ─── ✧</div>
-<div class="small-title">Fin du premier carnet</div>
+    <p>
+    Une fois obtenu, le composé est destiné à être conservé
+    dans un dispositif interne conçu spécialement pour son
+    stockage et sa diffusion : le poumon artificiel.
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>02 — Renouvellement des réserves</span></div>
+
+    <p>
+    Le dispositif accueille également un organisme fongique
+    symbiotique, installé dans un compartiment isolé.
+    Celui-ci participe au renouvellement progressif des
+    réserves gazeuses en exploitant une réserve nutritive.
+    </p>
+
+    <div class="info-box">
+        <h3>Limites du renouvellement</h3>
+        <p>
+        Le champignon ne crée pas le composé à partir de rien.
+        Son activité dépend de ses réserves nutritives,
+        de son état et de la quantité de gaz disponible.
+        Le renouvellement n'est donc ni instantané ni illimité.
+        </p>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-label"><span>03 — Suite des recherches</span></div>
+
+    <p>
+    La conception du poumon artificiel, l'organisation de
+    ses compartiments et le fonctionnement de la symbiose
+    feront l'objet d'un carnet de recherche distinct.
+    </p>
+</div>
+
+<img class="stamp small" src="embleme.webp" alt="Emblème du carnet">
+
+<div class="ornament">✧ ─── ✧</div>
+
+<div style="text-align:center; font-size:13px; letter-spacing:3px; color:#806344;">
+    FIN DU PREMIER CARNET
+</div>
 `
 ];
 
 let currentPage = 0;
 
 function renderPage() {
-    const content = document.getElementById("pageContent");
-    const pageNumber = document.getElementById("pageNumber");
+    document.getElementById("pageContent").innerHTML =
+        pages[currentPage];
 
-    content.innerHTML = pages[currentPage];
-
-    pageNumber.textContent =
+    document.getElementById("pageNumber").textContent =
         currentPage === 0 ? "" : "— " + currentPage + " —";
 
     document.getElementById("counter").textContent =
@@ -483,6 +701,8 @@ function renderPage() {
 
     document.getElementById("next").disabled =
         currentPage === pages.length - 1;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function changePage(direction) {
@@ -500,6 +720,7 @@ document.addEventListener("keydown", function(event) {
 });
 
 renderPage();
+
 </script>
 
 </body>
