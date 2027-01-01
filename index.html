@@ -288,28 +288,54 @@ p {
     line-height: 1;
 }
 
-/* EMBLÈME */
+/* TAMPON PERSONNEL */
 
-.stamp {
-    display: block;
+.seal {
     width: 125px;
     height: 125px;
-    object-fit: contain;
     margin: 15px auto;
-    filter:
-        brightness(0)
-        saturate(100%)
-        invert(62%)
-        sepia(35%)
-        saturate(550%)
-        hue-rotate(5deg);
-    opacity: .9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+    color: #c6a45c;
+    opacity: .92;
 }
 
-.stamp.small {
+.seal::before,
+.seal::after {
+    content: "";
+    position: absolute;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+.seal::before {
+    inset: 3px;
+}
+
+.seal::after {
+    inset: 8px;
+    border-width: 1.5px;
+}
+
+.seal svg {
+    width: 72%;
+    height: 72%;
+    overflow: visible;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.35));
+}
+
+.seal.small {
     width: 65px;
     height: 65px;
     margin: 8px auto;
+}
+
+.seal.small svg {
+    width: 70%;
+    height: 70%;
 }
 
 /* ÉLÉMENTS DE COUVERTURE */
@@ -342,15 +368,11 @@ p {
     color: var(--gold-light);
 }
 
-.cover .ornament {
-    color: #c6a45c;
-}
-
 .cover .separator {
     background: #b5965b;
 }
 
-.cover .stamp {
+.cover .seal {
     width: clamp(115px, 22vw, 175px);
     height: clamp(115px, 22vw, 175px);
     margin: 35px auto 25px;
@@ -466,6 +488,57 @@ button:disabled {
 
 <script>
 
+const personalSeal = `
+<div class="seal" role="img" aria-label="Tampon personnel de la Chrysalide">
+    <svg viewBox="0 0 100 100" fill="none"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <g stroke="currentColor"
+           stroke-width="2.2"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <!-- Tige centrale et volute -->
+            <path d="M25 67
+                     C39 66 40 51 49 43
+                     C58 35 65 39 64 47
+                     C63 54 54 55 51 49
+                     C48 44 54 39 59 42"/>
+
+            <path d="M25 67
+                     C35 74 51 74 61 66
+                     C68 61 74 62 76 68
+                     C79 76 69 81 63 76
+                     C59 73 61 68 65 68"/>
+
+            <!-- Feuille gauche -->
+            <path d="M43 52
+                     C28 49 26 37 29 29
+                     C41 32 48 41 43 52Z"/>
+
+            <path d="M31 32
+                     C36 39 40 45 43 52"/>
+
+            <!-- Feuille supérieure -->
+            <path d="M57 39
+                     C53 25 61 19 70 17
+                     C72 29 67 36 57 39Z"/>
+
+            <path d="M69 20
+                     C64 27 60 33 57 39"/>
+
+            <!-- Petite feuille latérale -->
+            <path d="M39 62
+                     C28 57 21 60 18 67
+                     C26 73 34 70 39 62Z"/>
+
+            <path d="M19 67 L39 62"/>
+
+        </g>
+    </svg>
+</div>
+`;
+
 const pages = [
 
 /* COUVERTURE */
@@ -474,20 +547,13 @@ const pages = [
 
     <div class="book-number">Nocturne de la Chrysalide</div>
 
-    <div class="ornament">✧ ─── ✧</div>
-
     <h2>Premier Carnet</h2>
 
     <div class="separator"></div>
 
     <div class="subtitle">Le Gaz</div>
 
-    <img class="stamp"
-         src="./embleme.webp"
-         alt="Emblème de la Chrysalide"
-         onerror="this.style.display='none'">
-
-    <div class="ornament">✧ ─── ✧</div>
+    ${personalSeal}
 
     <div class="edition">Étude et conception du composé gazeux</div>
 
@@ -722,12 +788,7 @@ cohérente pour être diffusée sous une forme délimitée.
     </p>
 </div>
 
-<img class="stamp small"
-     src="./embleme.webp"
-     alt="Emblème"
-     onerror="this.style.display='none'">
-
-<div class="ornament">✧ ─── ✧</div>
+${personalSeal.replace('class="seal"', 'class="seal small"')}
 
 <div style="text-align:center; font-size:11px; letter-spacing:3px; color:#806344;">
     FIN DU PREMIER CARNET
