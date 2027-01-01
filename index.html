@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carnet I — Étude du composé gazeux</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+
+:root {
+  --purple: #302039;
+  --purple-light: #51375e;
+  --gold: #bd9855;
+  --gold-light: #dfc58d;
+  --paper: #eadbb5;
+  --paper-dark: #d7c49a;
+  --ink: #40332b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #51405b 0%, #21182a 75%);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 14px;
+}
+
+.header {
+  color: var(--gold-light);
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  font-family: 'IM Fell English', serif;
+  font-size: 25px;
+  font-weight: normal;
+  margin: 0 0 5px;
+}
+
+.header p {
+  font-size: 12px;
+  opacity: .7;
+  margin: 0;
+}
+
+.book {
+  width: min(940px, 96vw);
+  min-height: 590px;
+  background: #291a30;
+  border: 2px solid var(--gold);
+  border-radius: 5px 13px 13px 5px;
+  padding: 13px;
+  box-shadow: 0 25px 65px #0009, 0 0 25px #bd985522;
+  position: relative;
+}
+
+.page {
+  display: none;
+  min-height: 560px;
+  padding: 43px 54px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 20%, #fff6d3aa, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #b99b6c22, transparent 50%),
+    repeating-linear-gradient(0deg, #6e512108 0px, transparent 1px, transparent 4px),
+    var(--paper);
+  border: 1px solid #a68a58;
+  box-shadow: inset 0 0 35px #76552a22;
+}
+
+.page.active { display: block; }
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #9f814e77;
+  pointer-events: none;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'IM Fell English', serif;
+  color: #947548;
+  font-size: 14px;
+}
+
+h2 {
+  font-family: 'IM Fell English', serif;
+  color: var(--purple);
+  font-size: 32px;
+  font-weight: normal;
+  margin: 0 0 8px;
+}
+
+h3 {
+  color: #72512f;
+  font-family: 'IM Fell English', serif;
+  font-size: 21px;
+  font-weight: normal;
+  margin: 25px 0 8px;
+  border-bottom: 1px solid #ad925e88;
+  padding-bottom: 5px;
+}
+
+p, li {
+  font-size: 18px;
+  line-height: 1.48;
+}
+
+.subtitle {
+  font-style: italic;
+  color: #856d4d;
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.small-label {
+  color: #97733d;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse, #f1e4c4 0%, #d7c49a 100%);
+}
+
+.cover-symbol {
+  width: 130px;
+  height: 130px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--purple);
+  font-size: 60px;
+  margin: 25px 0;
+  box-shadow: 0 0 0 7px #bd985522, inset 0 0 20px #bd985522;
+}
+
+.cover h2 {
+  font-size: clamp(35px, 6vw, 55px);
+  letter-spacing: 1px;
+}
+
+.cover .subtitle {
+  font-size: 19px;
+  max-width: 430px;
+}
+
+.cover-bottom {
+  margin-top: 40px;
+  font-family: 'IM Fell English', serif;
+  color: #856d4d;
+  font-style: italic;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.note {
+  border-left: 3px solid var(--gold);
+  padding: 10px 15px;
+  background: #c9b18133;
+  font-style: italic;
+  margin: 20px 0;
+}
+
+.ingredient {
+  padding: 12px 0;
+  border-bottom: 1px solid #a88b5a66;
+}
+
+.ingredient strong {
+  color: var(--purple);
+  font-size: 20px;
+}
+
+.ingredient span {
+  display: block;
+  font-style: italic;
+  color: #856d4d;
+  font-size: 15px;
+}
+
+.illustration {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border: 1px solid #a58a5b;
+  filter: sepia(.35) saturate(.75);
+  margin: 12px 0;
+}
+
+.sketch {
+  border: 1px dashed #9b8054;
+  padding: 20px;
+  text-align: center;
+  color: #806442;
+  font-style: italic;
+  margin: 15px 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-top: 19px;
+  color: var(--gold-light);
+}
+
+button {
+  background: #382743;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 10px 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover:not(:disabled) {
+  background: #594267;
+  box-shadow: 0 0 12px #bd985544;
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+#counter {
+  min-width: 70px;
+  text-align: center;
+  font-family: 'IM Fell English', serif;
+}
+
+@media(max-width: 600px) {
+  .book { min-height: 620px; }
+  .page { padding: 35px 25px; min-height: 590px; }
+  .columns { grid-template-columns: 1fr; gap: 5px; }
+  h2 { font-size: 27px; }
+  p, li { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <h1>Archives personnelles</h1>
+  <p>Collection des recherches sur le Voile</p>
+</header>
+
+<main class="book">
+
+<!-- PAGE 1 : COUVERTURE -->
+<section class="page cover active">
+  <div class="small-label">Carnet de recherche — Tome I</div>
+  <div class="cover-symbol">❧</div>
+  <h2>Étude du composé<br>gazeux</h2>
+  <div class="subtitle">
+    Recherches botaniques, propriétés du composé<br>
+    et observations sur sa préparation.
+  </div>
+  <div class="cover-bottom">
+    Archives personnelles du créateur du Voile
+  </div>
+  <div class="page-number">I</div>
+</section>
+
+<!-- PAGE 2 : INTRODUCTION -->
+<section class="page">
+  <div class="small-label">Premières observations</div>
+  <h2>Origine des recherches</h2>
+  <div class="subtitle">À propos de la conception du composé.</div>
+
+  <p>
+    La conception du Voile nécessite l'élaboration d'un composé
+    gazeux capable de perturber la perception visuelle tout en
+    conservant une forme relativement stable autour de son utilisateur.
+  </p>
+
+  <p>
+    Les recherches se sont donc orientées vers deux propriétés
+    distinctes : une substance capable d'altérer la perception
+    visuelle, et un élément permettant de limiter la dispersion
+    du gaz dans l'environnement.
+  </p>
+
+  <div class="note">
+    « Un composé ne peut être utile à son objectif s'il ne possède
+    ni les propriétés recherchées, ni la stabilité nécessaire
+    pour les conserver. »
+  </div>
+
+  <h3>Deux fonctions essentielles</h3>
+  <ul>
+    <li>Produire une perturbation visuelle persistante.</li>
+    <li>Maintenir une cohésion suffisante pour former un dôme.</li>
+  </ul>
+
+  <div class="page-number">II</div>
+</section>
+
+<!-- PAGE 3 : INGREDIENTS -->
+<section class="page">
+  <div class="small-label">Étude botanique</div>
+  <h2>Les composants</h2>
+  <div class="subtitle">Origine et fonction des matières premières.</div>
+
+  <div class="ingredient">
+    <strong>Baie du Mirage</strong>
+    <span>Composant principal — propriétés visuelles</span>
+    <p>
+      Végétal fictif à l'origine des propriétés perturbatrices
+      du composé. Son extrait constitue la base de la préparation
+      et provoque une rémanence visuelle chez les individus exposés.
+    </p>
+  </div>
+
+  <div class="ingredient">
+    <strong>Linum des Brumes</strong>
+    <span>Lin cultivé — Linum usitatissimum</span>
+    <p>
+      Issu du mucilage contenu dans les graines de lin.
+      Cette substance végétale, naturellement visqueuse,
+      est adaptée dans le cadre des recherches afin de favoriser
+      la cohésion du composé et de ralentir sa dispersion.
+    </p>
+  </div>
+
+  <div class="note">
+    La Baie du Mirage détermine les propriétés du gaz.
+    Le Linum des Brumes contribue à conserver sa structure.
+  </div>
+
+  <div class="page-number">III</div>
+</section>
+
+<!-- PAGE 4 : PREPARATION -->
+<section class="page">
+  <div class="small-label">Formulation</div>
+  <h2>Préparation du composé</h2>
+  <div class="subtitle">Principe général de formulation.</div>
+
+  <p>
+    La préparation débute par l'extraction des propriétés
+    recherchées dans la Baie du Mirage. Cette base est ensuite
+    associée à la substance issue du Linum des Brumes, afin
+    d'obtenir un composé capable de conserver une certaine cohésion.
+  </p>
+
+  <div class="sketch">
+    <p>Baie du Mirage</p>
+    <div>↓</div>
+    <p>Base du composé gazeux</p>
+    <div>↓</div>
+    <p>Association au Linum des Brumes</p>
+    <div>↓</div>
+    <p>Composé stabilisé</p>
+  </div>
+
+  <p>
+    Le résultat recherché est un gaz dont les propriétés visuelles
+    restent actives après sa diffusion, tandis que sa cohésion
+    permet de limiter sa dispersion et de maintenir une structure
+    sphérique autour du pratiquant.
+  </p>
+
+  <div class="note">
+    La stabilité du composé constitue une condition essentielle
+    à la formation et au maintien du Voile.
+  </div>
+
+  <div class="page-number">IV</div>
+</section>
+
+<!-- PAGE 5 : CONSERVATION -->
+<section class="page">
+  <div class="small-label">Conservation et utilisation</div>
+  <h2>Destination du composé</h2>
+  <div class="subtitle">Du laboratoire au dispositif implanté.</div>
+
+  <p>
+    Une fois préparé, le composé est destiné à être conservé
+    dans un poumon artificiel conçu spécialement pour son
+    stockage et sa diffusion.
+  </p>
+
+  <p>
+    Ce dispositif accueille également un champignon symbiotique,
+    maintenu dans un compartiment isolé. Grâce à une réserve
+    nutritive, celui-ci participe au renouvellement progressif
+    du composé lorsque les réserves diminuent.
+  </p>
+
+  <h3>Observations importantes</h3>
+  <ul>
+    <li>Le renouvellement du gaz n'est pas instantané.</li>
+    <li>Le champignon dépend de ses réserves nutritives.</li>
+    <li>La production cesse si le champignon est endommagé.</li>
+    <li>La cohésion du gaz dépend toujours du Linum des Brumes.</li>
+  </ul>
+
+  <div class="note">
+    La préparation du composé et son stockage constituent
+    deux recherches complémentaires, mais distinctes.
+  </div>
+
+  <div class="page-number">V</div>
+</section>
+
+</main>
+
+<nav class="controls">
+  <button id="prev" onclick="changePage(-1)">← Précédent</button>
+  <span id="counter">1 / 5</span>
+  <button id="next" onclick="changePage(1)">Suivant →</button>
+</nav>
+
+<script>
+const pages = document.querySelectorAll('.page');
+let currentPage = 0;
+
+function showPage() {
+  pages.forEach((page, index) => {
+    page.classList.toggle('active', index === currentPage);
+  });
+
+  document.getElementById('counter').textContent =
+    `${currentPage + 1} / ${pages.length}`;
+
+  document.getElementById('prev').disabled = currentPage === 0;
+  document.getElementById('next').disabled =
+    currentPage === pages.length - 1;
+}
+
+function changePage(direction) {
+  currentPage = Math.max(
+    0,
+    Math.min(pages.length - 1, currentPage + direction)
+  );
+  showPage();
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowRight') changePage(1);
+  if (event.key === 'ArrowLeft') changePage(-1);
+});
+
+showPage();
+</script>
+
+</body>
+</html>
