@@ -586,6 +586,110 @@ button:disabled {
         padding: 5px 10px;
         font-size: 12px;
     }
+
+    .sommaire-page {
+    padding-top: 5px;
+}
+
+.toc-intro {
+    margin: 30px 8px 35px;
+    padding: 14px 18px;
+    border-left: 3px solid #8b7650;
+    background: rgba(139, 118, 80, 0.07);
+    font-style: italic;
+    line-height: 1.65;
+    color: #514638;
+}
+
+.toc-intro p {
+    margin: 0;
+}
+
+.toc-section {
+    margin: 25px 8px 0;
+}
+
+.toc-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(105, 82, 49, 0.55);
+    color: #51402d;
+    font-variant: small-caps;
+    font-size: 19px;
+}
+
+.toc-section-note {
+    font-size: 12px;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.toc-entry {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 5px;
+    border-bottom: 1px dotted rgba(105, 82, 49, 0.3);
+    color: #453b30;
+}
+
+.toc-number {
+    font-size: 12px;
+    color: #92764d;
+    min-width: 22px;
+}
+
+.toc-name {
+    flex: 1;
+    font-size: 15px;
+}
+
+.toc-page {
+    font-family: serif;
+    font-style: italic;
+    color: #806b4c;
+}
+
+.toc-second {
+    margin-top: 35px;
+}
+
+.toc-future {
+    padding: 15px 18px;
+    border: 1px dashed rgba(105, 82, 49, 0.5);
+    background: rgba(139, 118, 80, 0.045);
+}
+
+.toc-future span {
+    font-variant: small-caps;
+    color: #806b4c;
+    font-size: 16px;
+}
+
+.toc-future p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.toc-annotation {
+    margin: 35px 12px 0;
+    text-align: center;
+    color: #766044;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.toc-annotation small {
+    display: block;
+    font-size: 12px;
+    opacity: 0.7;
+}
+    
 }
 </style>
 </head>
@@ -641,47 +745,88 @@ const pages = [
 
 /* PAGE 2 — SOMMAIRE */
 `
-<div class="page-content">
+<div class="page-content sommaire-page">
+
     <div class="chapter-title">Sommaire</div>
-    <div class="chapter-subtitle">Organisation des recherches</div>
+    <div class="chapter-subtitle">Registre des recherches et expérimentations</div>
 
-    <div style="margin-top: 45px;">
+    <div class="toc-intro">
+        <p>
+            Ce carnet rassemble les observations, préparations et
+            expérimentations ayant conduit à l'élaboration de la
+            Néphéliade. Les différentes étapes sont consignées
+            dans leur ordre d'étude.
+        </p>
+    </div>
 
-        <div class="toc-entry">
-            <span>01 — La Baie du Mirage</span>
-            <span>III</span>
+    <div class="toc-section">
+        <div class="toc-section-title">
+            <span>Première partie</span>
+            <span class="toc-section-note">Composition & préparation</span>
         </div>
 
         <div class="toc-entry">
-            <span>02 — Extraction des principes actifs</span>
-            <span>IV</span>
+            <span class="toc-number">01</span>
+            <span class="toc-name">La Baie du Mirage</span>
+            <span class="toc-page">III</span>
         </div>
 
         <div class="toc-entry">
-            <span>03 — Instruments de préparation</span>
-            <span>V</span>
+            <span class="toc-number">02</span>
+            <span class="toc-name">Extraction des principes actifs</span>
+            <span class="toc-page">IV</span>
         </div>
 
         <div class="toc-entry">
-            <span>04 — Le Linum des Brumes</span>
-            <span>VI</span>
+            <span class="toc-number">03</span>
+            <span class="toc-name">Instruments de préparation</span>
+            <span class="toc-page">V</span>
         </div>
 
         <div class="toc-entry">
-            <span>05 — Préparation du Linum</span>
-            <span>VII</span>
+            <span class="toc-number">04</span>
+            <span class="toc-name">Le Linum des Brumes</span>
+            <span class="toc-page">VI</span>
         </div>
 
         <div class="toc-entry">
-            <span>06 — Association des composants</span>
-            <span>VIII</span>
+            <span class="toc-number">05</span>
+            <span class="toc-name">Préparation du Linum</span>
+            <span class="toc-page">VII</span>
         </div>
 
         <div class="toc-entry">
-            <span>07 — Bilan des recherches</span>
-            <span>IX</span>
+            <span class="toc-number">06</span>
+            <span class="toc-name">Association des composants</span>
+            <span class="toc-page">VIII</span>
         </div>
 
+        <div class="toc-entry">
+            <span class="toc-number">07</span>
+            <span class="toc-name">Bilan des recherches</span>
+            <span class="toc-page">IX</span>
+        </div>
+    </div>
+
+    <div class="toc-section toc-second">
+        <div class="toc-section-title">
+            <span>Deuxième partie</span>
+            <span class="toc-section-note">Conservation & diffusion</span>
+        </div>
+
+        <div class="toc-future">
+            <span>À venir</span>
+            <p>
+                Étude du poumon artificiel, intégration du
+                Mycélium de Renouveau et renouvellement
+                autonome de la préparation gazeuse.
+            </p>
+        </div>
+    </div>
+
+    <div class="toc-annotation">
+        <span>« Toute préparation exige de comprendre ce qui la compose. »</span>
+        <small>— Note de recherche</small>
     </div>
 
     <div class="page-number">II</div>
