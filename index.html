@@ -277,6 +277,24 @@ p {
     border: 1px solid rgba(139,111,65,.5);
 }
 
+/* ILLUSTRATIONS — PAGE DE PRÉPARATION */
+
+.process-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 90px;
+    margin: 5px auto;
+    flex-shrink: 0;
+}
+
+.process-illustration img {
+    display: block;
+    max-width: 90%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
 /* SCHÉMA */
 
 .diagram {
@@ -587,6 +605,11 @@ button:disabled {
     .page-header {
         margin-bottom: 9px;
     }
+
+    .process-illustration {
+        height: 68px;
+        margin: 3px auto;
+    }
 }
 
 /* ÉCRANS BAS */
@@ -706,6 +729,11 @@ button:disabled {
 
     .page-number {
         bottom: 13px;
+    }
+
+    .process-illustration {
+        height: 48px;
+        margin: 2px auto;
     }
 
     button {
@@ -935,6 +963,10 @@ const pages = [
     </p>
 </div>
 
+<div class="process-illustration">
+    <img src="./extraction-baie.png" alt="Extraction des principes actifs de la Baie du Mirage">
+</div>
+
 <div class="section">
     <div class="section-label"><span>02 — Séparation</span></div>
 
@@ -943,6 +975,10 @@ const pages = [
     les principes actifs les plus volatils se dégagent et remontent dans le conduit sous forme de vapeur. Ils sont 
     ainsi séparés du reste de l'extrait, qui demeure dans le ballon.
     </p>
+</div>
+
+<div class="process-illustration">
+    <img src="./separation-baie.png" alt="Séparation des principes volatils de la Baie du Mirage">
 </div>
 
 <div class="section">
